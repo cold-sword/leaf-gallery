@@ -6,7 +6,8 @@ import { execFileSync } from 'node:child_process'
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-const origin = process.env.LSKY_ORIGIN || 'https://img.css.sd'
+const origin = process.env.LSKY_ORIGIN?.replace(/\/+$/, '')
+if (!origin) throw new Error('请先设置 LSKY_ORIGIN，例如写进 .env 文件')
 const res = await fetch(`${origin}/api/v3/openapi.json`)
 if (!res.ok) throw new Error(`读取接口文档失败：${res.status}`)
 const doc = await res.json()

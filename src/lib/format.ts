@@ -11,6 +11,18 @@ export function bytes(n: number, base = 1000): string {
 const dt = new Intl.DateTimeFormat('zh-CN', { dateStyle: 'medium', timeStyle: 'short' })
 export const dateTime = (s: string | null | undefined) => (s ? dt.format(new Date(s)) : '')
 
+export const monthLabel = (m: string) => `${m.slice(0, 4)}年${Number(m.slice(5))}月`
+
+/** 用户填写的网址只接受 http(s)，避免 javascript: 之类的链接 */
+export function safeUrl(s: string): string | null {
+  try {
+    const u = new URL(s)
+    return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : null
+  } catch {
+    return null
+  }
+}
+
 export async function copy(text: string, done = '已复制') {
   try {
     await navigator.clipboard.writeText(text)

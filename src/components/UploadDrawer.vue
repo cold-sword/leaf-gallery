@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { DialogClose, DialogContent, DialogOverlay, DialogPortal, DialogRoot, DialogTitle } from 'reka-ui'
-import { Check, ChevronDown, CircleAlert, Copy, Plus, RotateCw, X } from '@lucide/vue'
+import { Check, ChevronDown, CircleAlert, Copy, Link, Plus, RotateCw, X } from '@lucide/vue'
 import Captcha from '@/ui/Captcha.vue'
 import LinkCopy from './LinkCopy.vue'
-import { active, clearFinished, drawerOpen, finished, pickFiles, remove, retry, submitCaptcha, uploads, waitingCaptcha, type UploadItem } from '@/lib/uploader'
+import UrlDialog from './UrlDialog.vue'
+import { user } from '@/lib/session'
+import { active, clearFinished, drawerOpen, finished, pickFiles, remove, retry, submitCaptcha, uploads, urlDialogOpen, waitingCaptcha, type UploadItem } from '@/lib/uploader'
 import { bytes, copy, LINK_FORMATS, type LinkFormat } from '@/lib/format'
 
 const expanded = ref<number | null>(null)
@@ -26,6 +28,7 @@ async function verify() {
 function status(u: UploadItem) {
   if (u.status === 'done') return u.result?.reused ? '图库里已有这张图片' : bytes(u.result?.size ?? u.file.size)
   if (u.status === 'error') return u.error
+  if (u.url && u.status === 'uploading') return '正在下载'
   if (u.status === 'uploading') return `${Math.round(u.progress * 100)}%，共 ${bytes(u.file.size)}`
   return { captcha: '等待验证', processing: '正在处理', queued: '排队中' }[u.status]
 }
@@ -43,6 +46,7 @@ const copyAll = (f: LinkFormat) => copy([...finished.value].reverse().map((u) =>
         <div class="flex items-center justify-between gap-2 py-3 pr-3 pl-5">
           <DialogTitle class="font-semibold">{{ title }}</DialogTitle>
           <div class="flex">
+            <button v-if="user" type="button" class="icon-btn" aria-label="从网址上传" @click="urlDialogOpen = true"><Link class="size-4.5" /></button>
             <button type="button" class="icon-btn" aria-label="添加图片" @click="pickFiles"><Plus class="size-5" /></button>
             <DialogClose class="icon-btn" aria-label="收起"><X class="size-5" /></DialogClose>
           </div>
@@ -58,7 +62,7 @@ const copyAll = (f: LinkFormat) => copy([...finished.value].reverse().map((u) =>
           <li v-for="u in uploads" :key="u.id" class="overflow-hidden rounded-2xl border bg-white/50 dark:bg-white/[.03]">
             <div class="flex items-center gap-3 p-2.5">
               <div class="relative size-12 shrink-0 overflow-hidden rounded-xl bg-leaf-100 dark:bg-leaf-900/40">
-                <img :src="u.result?.links.thumbnail || u.preview" alt="" class="size-full object-cover">
+                <img v-if="u.result?.links.thumbnail || u.preview" :src="u.result?.links.thumbnail || u.preview" alt="" class="size-full object-cover">
                 <span v-if="u.status === 'done'" class="absolute right-0.5 bottom-0.5 flex size-4 items-center justify-center rounded-full bg-leaf-600 text-white"><Check class="size-3" /></span>
                 <span v-else-if="u.status === 'error'" class="absolute inset-0 flex items-center justify-center bg-red-950/50 text-white"><CircleAlert class="size-5" /></span>
               </div>
@@ -74,11 +78,12 @@ const copyAll = (f: LinkFormat) => copy([...finished.value].reverse().map((u) =>
               </template>
               <template v-else>
                 <button v-if="u.status === 'error'" type="button" class="icon-btn" aria-label="重试" @click="retry(u)"><RotateCw class="size-4" /></button>
-                <button type="button" class="icon-btn" :aria-label="u.status === 'error' ? '移除' : '取消'" @click="remove(u)"><X class="size-4" /></button>
+                <!-- 服务器已经开始下载的不能取消 -->
+                <button v-if="!u.url || u.status !== 'uploading'" type="button" class="icon-btn" :aria-label="u.status === 'error' ? '移除' : '取消'" @click="remove(u)"><X class="size-4" /></button>
               </template>
             </div>
             <div v-if="u.status === 'uploading' || u.status === 'processing'" class="h-0.5 bg-leaf-600/10">
-              <div class="h-full origin-left bg-leaf-500 transition-transform duration-200" :class="u.status === 'processing' && 'animate-pulse'" :style="{ transform: `scaleX(${u.progress})` }" />
+              <div class="h-full origin-left bg-leaf-500 transition-transform duration-200" :class="(u.url || u.status === 'processing') && 'animate-pulse'" :style="{ transform: `scaleX(${u.url ? 1 : u.progress})` }" />
             </div>
             <div v-if="expanded === u.id && u.result" class="border-t p-2.5">
               <LinkCopy :links="u.result.links" />
@@ -103,6 +108,7 @@ const copyAll = (f: LinkFormat) => copy([...finished.value].reverse().map((u) =>
       <DialogOverlay class="hidden" />
     </DialogPortal>
   </DialogRoot>
+  <UrlDialog />
 </template>
 
 <style>

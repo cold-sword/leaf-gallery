@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { DropdownMenuContent, DropdownMenuItem, DropdownMenuPortal, DropdownMenuRoot, DropdownMenuSeparator, DropdownMenuTrigger } from 'reka-ui'
-import { CloudUpload, Compass, ExternalLink, FolderHeart, Images, LogIn, LogOut, Moon, Share2, Sun } from '@lucide/vue'
+import { CloudUpload, Compass, ExternalLink, FolderHeart, Images, LogIn, LogOut, Moon, Share2, Sun, Trash2, UserRound } from '@lucide/vue'
 import LeafMark from '@/leaf/LeafMark.vue'
 import { canExplore, consoleUrl, logout, nav, siteName, user } from '@/lib/session'
 import { isDark, toggleTheme } from '@/lib/theme'
@@ -23,7 +23,7 @@ const links = computed(() => [
 ])
 
 // 本站没有的功能沿用 V3 给出的导航，在主站打开
-const local = new Set(['/', '/photos', '/albums', '/shares', '/explore'])
+const local = new Set(['/', '/photos', '/albums', '/shares', '/explore', '/trash'])
 const external = computed(() => {
   const n = nav.value
   if (!n) return []
@@ -84,6 +84,9 @@ function onUpload() {
               </div>
               <DropdownMenuSeparator class="my-1 border-t" />
               <DropdownMenuItem v-for="l in links" :key="l.to" class="menu-item md:hidden" @select="router.push(l.to)"><component :is="l.icon" class="size-4" />{{ l.label }}</DropdownMenuItem>
+              <DropdownMenuItem v-if="canExplore" class="menu-item" @select="router.push(`/u/${encodeURIComponent(user.username)}`)"><UserRound class="size-4" />我的主页</DropdownMenuItem>
+              <DropdownMenuItem class="menu-item" @select="router.push('/trash')"><Trash2 class="size-4" />最近删除</DropdownMenuItem>
+              <DropdownMenuSeparator class="my-1 border-t" />
               <DropdownMenuItem v-for="i in external" :key="i.path" as-child>
                 <a :href="consoleUrl(i.path)" target="_blank" rel="noopener" class="menu-item"><span class="flex-1">{{ i.label }}</span><ExternalLink class="size-3.5 opacity-50" /></a>
               </DropdownMenuItem>

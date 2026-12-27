@@ -132,6 +132,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/photos/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["library.summary.show"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/photos/timeline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["library.timeline.index"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/photos/{key}": {
         parameters: {
             query?: never;
@@ -157,6 +189,38 @@ export interface paths {
         };
         get: operations["community.photo_listings.show"];
         put: operations["community.photo_listings.update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/photos/{key}/similar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["library.similar.index"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/photos/{key}/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["library.photo_stats.show"];
+        put?: never;
         post?: never;
         delete?: never;
         options?: never;
@@ -260,6 +324,86 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/public/users/{username}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["community.users.show"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/public/users/{username}/albums": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["community.users.albums.index"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/public/users/{username}/albums/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["community.users.albums.show"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/public/users/{username}/albums/{key}/photos/{photo_key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["community.users.album_photos.show"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/public/users/{username}/photos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["community.users.photos.index"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/shares": {
         parameters: {
             query?: never;
@@ -270,6 +414,22 @@ export interface paths {
         get: operations["library.shares.index"];
         put?: never;
         post: operations["library.shares.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/trash": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["library.trash.index"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -436,6 +596,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/photos/from-url": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["api.url_uploads.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/photos/links": {
         parameters: {
             query?: never;
@@ -446,6 +622,22 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["library.photo_links.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/photos/{key}/replacement": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["library.photo_replacements.store"];
         delete?: never;
         options?: never;
         head?: never;
@@ -478,6 +670,38 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["library.public_shares.unlock.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/trash/purge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["library.purges.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/trash/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["library.restorations.store"];
         delete?: never;
         options?: never;
         head?: never;
@@ -733,6 +957,33 @@ export interface components {
             site_key: string | null;
             scenes: ("register" | "login" | "password_forgot")[];
         };
+        CommunityAlbum: {
+            key: string;
+            name: string;
+            description: string | null;
+            photo_count: number;
+            cover: {
+                key: string;
+                thumbnail: string | null;
+                /** Format: date-time */
+                links_expires_at: string | null;
+            } | null;
+            like_count: number;
+            is_liked: boolean;
+            /** Format: date-time */
+            listed_at: string;
+            /** Format: date-time */
+            created_at: string;
+        };
+        CommunityAlbumContents: {
+            album: components["schemas"]["CommunityAlbum"];
+            data: components["schemas"]["CommunityPhoto"][];
+            meta: components["schemas"]["CursorMeta"];
+        };
+        CommunityAlbumPage: {
+            data: components["schemas"]["CommunityAlbum"][];
+            meta: components["schemas"]["CursorMeta"];
+        };
         CommunityAuthor: {
             username: string;
             name: string;
@@ -797,10 +1048,32 @@ export interface components {
             data: components["schemas"]["CommunityPhoto"][];
             meta: components["schemas"]["CursorMeta"];
         };
+        CommunitySocialLink: {
+            label: string;
+            /** Format: uri */
+            url: string;
+        };
         CommunityTag: {
             name: string;
             normalized_name: string;
             photo_count: number;
+        };
+        CommunityUserSummary: {
+            username: string;
+            name: string;
+            avatar_url: string | null;
+            bio: string | null;
+            location: string | null;
+            /** Format: uri */
+            website: string | null;
+            social_links: components["schemas"]["CommunitySocialLink"][];
+            /** Format: date-time */
+            created_at: string;
+            stats: {
+                photo_count: number;
+                album_count: number;
+                like_count: number;
+            };
         };
         CsvText: string;
         CursorMeta: {
@@ -910,9 +1183,43 @@ export interface components {
             data: components["schemas"]["GalleryPhoto"][];
             meta: components["schemas"]["CursorMeta"];
         };
+        GallerySummary: {
+            count: number;
+            total_size: number;
+        };
         GalleryTagLabel: {
             id: number;
             name: string;
+        };
+        GalleryTimelineMonth: {
+            month: string;
+            count: number;
+        };
+        GalleryTrashPhoto: {
+            key: components["schemas"]["PhotoKey"];
+            revision: number;
+            name: string;
+            size: number;
+            width: number | null;
+            height: number | null;
+            color: string | null;
+            ext: string;
+            is_animated: boolean | null;
+            is_ai_generated: boolean;
+            /** Format: date-time */
+            created_at: string;
+            taken_at: string | null;
+            /** @enum {string} */
+            status: "normal" | "blocked";
+            blocked_reason: string | null;
+            file_state: components["schemas"]["PhotoFileState"];
+            /** Format: date-time */
+            deleted_at: string | null;
+            thumbnail: string | null;
+        };
+        GalleryTrashPhotoList: {
+            data: components["schemas"]["GalleryTrashPhoto"][];
+            meta: components["schemas"]["CursorMeta"];
         };
         GuestUploadedPhoto: components["schemas"]["UploadedPhoto"] & {
             deletion_url: string;
@@ -966,6 +1273,9 @@ export interface components {
             luma: number[];
         };
         PhotoKey: string;
+        PhotoKeysRequest: {
+            keys: components["schemas"]["PhotoKey"][];
+        };
         PhotoLinkEntry: {
             key: components["schemas"]["PhotoKey"];
             links: components["schemas"]["GalleryLinks"] | null;
@@ -1007,6 +1317,34 @@ export interface components {
                 };
                 months?: string[];
             } & (unknown | unknown | unknown))[];
+        };
+        PhotoSimilar: {
+            key: components["schemas"]["PhotoKey"];
+            name: string;
+            /** @enum {string} */
+            kind: "identical" | "similar";
+            distance: number | null;
+            thumbnail: string | null;
+            /** Format: date-time */
+            links_expires_at: string | null;
+        };
+        PhotoStatsReport: {
+            collecting: boolean;
+            message: string | null;
+            /** Format: date */
+            from: string;
+            /** Format: date */
+            to: string;
+            totals: {
+                requests: number;
+                bytes: number;
+            };
+            data: {
+                /** Format: date */
+                date: string;
+                requests: number;
+                bytes: number;
+            }[];
         };
         PhotoTrashResult: {
             key: components["schemas"]["PhotoKey"];
@@ -1192,6 +1530,58 @@ export interface components {
             similar_key: string | null;
             has_gps: boolean;
         };
+        UrlUploadError: {
+            message: string;
+            errors: {
+                [key: string]: string[];
+            };
+            code?: string;
+            key?: string;
+            excess_bytes?: number;
+            excess_images?: number;
+        };
+        UrlUploadLinks: {
+            url: string;
+            thumbnail: string | null;
+            markdown: string;
+            markdown_with_link: string;
+            html: string;
+            bbcode: string;
+        };
+        UrlUploadRequest: {
+            urls: string[];
+            storage?: number;
+            album?: string;
+            /** Format: date-time */
+            expires_at?: string;
+            /**
+             * @default ask
+             * @enum {string}
+             */
+            on_duplicate: "ask" | "allow" | "reuse";
+        };
+        UrlUploadResult: {
+            status: number;
+            body: components["schemas"]["UrlUploadedPhoto"] | components["schemas"]["UrlUploadError"];
+            retry_after?: number;
+        };
+        UrlUploadedPhoto: {
+            key: string;
+            revision: number;
+            name: string;
+            mime: string;
+            size: number;
+            width: number | null;
+            height: number | null;
+            /** Format: date-time */
+            created_at: string;
+            links: components["schemas"]["UrlUploadLinks"];
+            /** Format: date-time */
+            links_expires_at: string | null;
+            reused: boolean;
+            similar_key: string | null;
+            has_gps: boolean;
+        };
         /** @enum {string} */
         VerificationCodeChannel: "email" | "sms";
     };
@@ -1296,6 +1686,7 @@ export interface components {
         GalleryPerPage: number;
         GalleryQuery: string;
         GallerySort: "-created_at" | "-taken_at" | "position" | "created_at" | "name" | "-name" | "size" | "-size";
+        GalleryTimelineSort: "-created_at" | "-taken_at";
         GalleryTimezone: string;
         ShareCursor: string;
         TusResumable: "1.0.0";
@@ -1658,6 +2049,80 @@ export interface operations {
             429: components["responses"]["UploadRateLimited"];
         };
     };
+    "library.summary.show": {
+        parameters: {
+            query?: {
+                q?: components["parameters"]["GalleryQuery"];
+                sort?: components["parameters"]["GallerySort"];
+                timezone?: components["parameters"]["GalleryTimezone"];
+                "filter[album]"?: components["parameters"]["GalleryFilterAlbum"];
+                "filter[tag]"?: components["parameters"]["GalleryFilterTag"];
+                "filter[category]"?: components["parameters"]["GalleryFilterCategory"];
+                "filter[format]"?: components["parameters"]["GalleryFilterFormat"];
+                "filter[month]"?: components["parameters"]["GalleryFilterMonth"];
+                "filter[month_by]"?: components["parameters"]["GalleryFilterMonthBy"];
+                "filter[created_from]"?: components["parameters"]["GalleryFilterCreatedFrom"];
+                "filter[created_until]"?: components["parameters"]["GalleryFilterCreatedUntil"];
+                "filter[taken_from]"?: components["parameters"]["GalleryFilterTakenFrom"];
+                "filter[taken_until]"?: components["parameters"]["GalleryFilterTakenUntil"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GallerySummary"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["ValidationFailed"];
+        };
+    };
+    "library.timeline.index": {
+        parameters: {
+            query?: {
+                q?: components["parameters"]["GalleryQuery"];
+                sort?: components["parameters"]["GalleryTimelineSort"];
+                timezone?: components["parameters"]["GalleryTimezone"];
+                "filter[album]"?: components["parameters"]["GalleryFilterAlbum"];
+                "filter[tag]"?: components["parameters"]["GalleryFilterTag"];
+                "filter[category]"?: components["parameters"]["GalleryFilterCategory"];
+                "filter[format]"?: components["parameters"]["GalleryFilterFormat"];
+                "filter[month]"?: components["parameters"]["GalleryFilterMonth"];
+                "filter[month_by]"?: components["parameters"]["GalleryFilterMonthBy"];
+                "filter[created_from]"?: components["parameters"]["GalleryFilterCreatedFrom"];
+                "filter[created_until]"?: components["parameters"]["GalleryFilterCreatedUntil"];
+                "filter[taken_from]"?: components["parameters"]["GalleryFilterTakenFrom"];
+                "filter[taken_until]"?: components["parameters"]["GalleryFilterTakenUntil"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GalleryTimelineMonth"][];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["ValidationFailed"];
+        };
+    };
     "library.photos.show": {
         parameters: {
             query?: never;
@@ -1749,6 +2214,60 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CommunityListing"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["ValidationFailed"];
+        };
+    };
+    "library.similar.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: components["schemas"]["PhotoKey"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PhotoSimilar"][];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    "library.photo_stats.show": {
+        parameters: {
+            query?: {
+                from?: string;
+                to?: string;
+            };
+            header?: never;
+            path: {
+                key: components["schemas"]["PhotoKey"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PhotoStatsReport"];
                 };
             };
             401: components["responses"]["Unauthorized"];
@@ -1923,6 +2442,138 @@ export interface operations {
             404: components["responses"]["NotFound"];
         };
     };
+    "community.users.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                username: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommunityUserSummary"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    "community.users.albums.index": {
+        parameters: {
+            query?: {
+                sort?: "-listed_at" | "-like_count";
+                cursor?: string;
+                per_page?: number;
+            };
+            header?: never;
+            path: {
+                username: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommunityAlbumPage"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["ValidationFailed"];
+        };
+    };
+    "community.users.albums.show": {
+        parameters: {
+            query?: {
+                cursor?: string;
+                per_page?: number;
+            };
+            header?: never;
+            path: {
+                username: string;
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommunityAlbumContents"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["ValidationFailed"];
+        };
+    };
+    "community.users.album_photos.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                username: string;
+                key: string;
+                photo_key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommunityPhotoDetail"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    "community.users.photos.index": {
+        parameters: {
+            query?: {
+                sort?: "-listed_at" | "-like_count";
+                cursor?: string;
+                per_page?: number;
+            };
+            header?: never;
+            path: {
+                username: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommunityPhotoPage"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["ValidationFailed"];
+        };
+    };
     "library.shares.index": {
         parameters: {
             query?: {
@@ -1980,6 +2631,31 @@ export interface operations {
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
+            422: components["responses"]["ValidationFailed"];
+        };
+    };
+    "library.trash.index": {
+        parameters: {
+            query?: {
+                cursor?: components["parameters"]["GalleryCursor"];
+                per_page?: components["parameters"]["GalleryPerPage"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GalleryTrashPhotoList"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
             422: components["responses"]["ValidationFailed"];
         };
     };
@@ -2497,6 +3173,43 @@ export interface operations {
             };
         };
     };
+    "api.url_uploads.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UrlUploadRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        results: components["schemas"]["UrlUploadResult"][];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            422: components["responses"]["ValidationFailed"];
+            429: {
+                headers: {
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
     "library.photo_links.store": {
         parameters: {
             query?: never;
@@ -2523,6 +3236,61 @@ export interface operations {
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
             422: components["responses"]["ValidationFailed"];
+        };
+    };
+    "library.photo_replacements.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    file: string;
+                    revision: number;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        key: string;
+                        revision: number;
+                        /** @enum {string} */
+                        file_state: "ready" | "hidden" | "processing" | "needs_review";
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["UploadForbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            422: components["responses"]["UploadRejected"];
+            429: components["responses"]["UploadRateLimited"];
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
         };
     };
     "library.guest_uploads.store": {
@@ -2616,6 +3384,60 @@ export interface operations {
                     "application/json": components["schemas"]["Error"];
                 };
             };
+        };
+    };
+    "library.purges.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PhotoKeysRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PhotoTrashResults"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["ValidationFailed"];
+        };
+    };
+    "library.restorations.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PhotoKeysRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PhotoTrashResults"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["ValidationFailed"];
         };
     };
     "library.upload_sessions.store": {

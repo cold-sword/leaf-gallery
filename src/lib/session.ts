@@ -7,7 +7,7 @@ const boot = shallowRef<Bootstrap | null>(null)
 
 export const site = computed(() => boot.value?.site ?? null)
 export const user = computed(() => boot.value?.user ?? null)
-export const siteName = computed(() => site.value?.name || '绿叶图床')
+export const siteName = computed(() => site.value?.name || document.title)
 export const uploadMax = computed(() => boot.value?.upload_max_bytes ?? 32 * 1024 * 1024)
 export const registration = computed(() => boot.value?.registration ?? null)
 export const nav = computed(() => boot.value?.nav ?? null)
@@ -17,7 +17,7 @@ export const canExplore = computed(() => {
   return a === 'public' || (a === 'login' && !!user.value)
 })
 /** 本站没有的功能（设置、订单、工单、管理等）跳转到 V3 自带界面 */
-export const consoleUrl = (path = '/') => (site.value?.url ?? 'https://img.css.sd').replace(/\/$/, '') + path
+export const consoleUrl = (path = '/') => (site.value?.url ?? '').replace(/\/$/, '') + path
 
 export async function refreshSession() {
   boot.value = await call(api.GET('/bootstrap'))

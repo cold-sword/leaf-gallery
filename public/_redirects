@@ -2,8 +2,10 @@
 /photos / 200
 /albums / 200
 /shares / 200
+/trash / 200
 /explore / 200
 /login / 200
 /register / 200
 /forgot / 200
 /albums/* / 200
+/u/* / 200

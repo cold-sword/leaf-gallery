@@ -5,9 +5,9 @@ import { useInfiniteQuery, useQuery } from '@tanstack/vue-query'
 import { useDebounce } from '@/lib/debounce'
 import { CloudUpload, FolderMinus, FolderPlus, Link, Search, Share2, Trash2, X } from '@lucide/vue'
 import { api, call } from '@/api/client'
-import type { Album, PhotoSort } from '@/api/types'
+import type { Album, GridPhoto, PhotoSort } from '@/api/types'
 import { confirm } from '@/lib/confirm'
-import { copy, LINK_FORMATS, type LinkFormat } from '@/lib/format'
+import { bytes, copy, LINK_FORMATS, monthLabel, type LinkFormat } from '@/lib/format'
 import { queryClient } from '@/lib/query'
 import { toast } from '@/lib/toast'
 import { pickFiles } from '@/lib/uploader'
@@ -23,11 +23,27 @@ const props = defineProps<{ album?: Album }>()
 const q = ref('')
 const search = useDebounce(q, 350)
 const sort = ref<PhotoSort>('-created_at')
-const filters = computed(() => ({
-  sort: sort.value,
+const month = ref('')
+// 按拍摄时间排序时也按拍摄月份归类，其余按上传月份
+const byTaken = computed(() => sort.value === '-taken_at')
+watch(byTaken, () => { month.value = '' })
+const scope = computed(() => ({
   ...(search.value.trim() ? { q: search.value.trim() } : {}),
   ...(props.album ? { 'filter[album]': props.album.key } : {}),
 }))
+const filters = computed(() => ({
+  sort: sort.value,
+  ...scope.value,
+  ...(month.value ? { 'filter[month]': month.value, 'filter[month_by]': byTaken.value ? 'taken' as const : 'created' as const } : {}),
+}))
+const { data: months } = useQuery({
+  queryKey: ['photos', 'timeline', scope, byTaken],
+  queryFn: () => call(api.GET('/photos/timeline', { params: { query: { ...scope.value, sort: byTaken.value ? '-taken_at' : '-created_at' } } })),
+})
+const { data: summary } = useQuery({
+  queryKey: ['photos', 'summary', filters],
+  queryFn: () => call(api.GET('/photos/summary', { params: { query: filters.value } })),
+})
 
 const { data, error, hasNextPage, isFetchingNextPage, fetchNextPage, isPending, refetch } = useInfiniteQuery({
   queryKey: ['photos', filters],
@@ -44,7 +60,24 @@ const selectedKeys = computed(() => photos.value.filter((p) => selected.value.ha
 
 // ---- 查看器
 const index = ref(-1)
-const currentKey = computed(() => photos.value[index.value]?.key)
+/** 从“相似图片”打开的图片不一定在当前列表里，单独显示，关闭后回到原来那张 */
+const solo = ref<GridPhoto | null>(null)
+const shown = computed((): GridPhoto[] => (solo.value ? [solo.value] : photos.value))
+const viewerIndex = computed({
+  get: () => (solo.value ? 0 : index.value),
+  set: (v) => { if (solo.value) { if (v < 0) solo.value = null } else index.value = v },
+})
+async function openKey(key: string) {
+  const i = photos.value.findIndex((p) => p.key === key)
+  if (i >= 0) { solo.value = null; index.value = i; return }
+  try {
+    const d = await call(api.GET('/photos/{key}', { params: { path: { key } } }))
+    solo.value = { ...d, thumbnail: d.links?.thumbnail ?? null }
+  } catch (e) {
+    toast.error(e)
+  }
+}
+const currentKey = computed(() => shown.value[viewerIndex.value]?.key)
 const detail = useQuery({
   queryKey: ['photo', currentKey],
   queryFn: () => call(api.GET('/photos/{key}', { params: { path: { key: currentKey.value! } } })),
@@ -83,12 +116,14 @@ async function act(keys: string[], fn: () => Promise<number>, done: string) {
     busy.value = false
     void queryClient.invalidateQueries({ queryKey: ['photos'] })
     void queryClient.invalidateQueries({ queryKey: ['albums'] })
+    void queryClient.invalidateQueries({ queryKey: ['trash'] })
   }
 }
 
 async function del(keys: string[]) {
-  if (await confirm({ title: `删除 ${keys.length} 张图片？`, text: '图片会移到“最近删除”，外链随即失效。需要恢复时，可以到主站的最近删除里找回。', ok: '删除', danger: true })) {
+  if (await confirm({ title: `删除 ${keys.length} 张图片？`, text: '图片会移到“最近删除”，外链随即失效。需要时可以到“最近删除”里恢复。', ok: '删除', danger: true })) {
     await act(keys, () => batch(keys, { action: 'delete' }), `已删除 ${keys.length} 张`)
+    if (solo.value && keys.includes(solo.value.key)) solo.value = null
   }
 }
 const addToAlbum = (album: string) => act(target.value, () => batch(target.value, { action: 'add_to_album', album }), '已加入相册')
@@ -129,12 +164,16 @@ function openAlbum(keys: string[]) {
         <option value="name">名称</option><option value="-size">从大到小</option>
         <option v-if="album && !album.is_smart" value="position">相册顺序</option>
       </select>
-      <slot name="actions" />
+      <select v-if="months && (months.length > 1 || month)" v-model="month" class="leaf-input w-auto!" aria-label="月份">
+        <option value="">全部月份</option>
+        <option v-for="m in months" :key="m.month" :value="m.month">{{ monthLabel(m.month) }}（{{ m.count }}）</option>
+      </select>
     </div>
+    <p v-if="summary?.count" class="-mt-2 mb-4 text-sm text-mute tabular-nums dark:text-mute-dark">共 {{ summary.count.toLocaleString('zh-CN') }} 张，{{ bytes(summary.total_size) }}</p>
 
     <Empty v-if="error" title="图片读取失败" :text="error.message"><button type="button" class="leaf-btn leaf-btn-primary" @click="refetch()">重试</button></Empty>
     <div v-else-if="isPending" class="flex flex-wrap gap-2" aria-label="正在读取图片"><div v-for="i in 18" :key="i" class="h-32 grow animate-pulse rounded-xl bg-leaf-600/10 sm:h-52" :style="{ flexBasis: `${120 + (i * 67) % 180}px` }" /></div>
-    <Empty v-else-if="!photos.length && search" title="没有找到图片" text="换个关键字再试试。" />
+    <Empty v-else-if="!photos.length && (search || month)" title="没有找到图片" text="换个关键字再试试。" />
     <Empty v-else-if="!photos.length" :title="album ? '这个相册还是空的' : '还没有图片'" text="把图片拖到页面上，或直接粘贴截图，就能上传。">
       <button type="button" class="leaf-btn leaf-btn-primary" @click="pickFiles"><CloudUpload class="size-4.5" />选择图片</button>
     </Empty>
@@ -158,8 +197,8 @@ function openAlbum(keys: string[]) {
       </div>
     </Transition>
 
-    <PhotoViewer v-model="index" :photos="photos" :has-more="hasNextPage" :src="currentDetail?.display_url ?? currentDetail?.links?.url" :failed="detail.isError.value" @more="more">
-      <template #panel="{ photo }"><MyPhotoPanel :detail="currentDetail" @album="openAlbum([photo.key])" @share="openShare([photo.key])" @delete="del([photo.key])" /></template>
+    <PhotoViewer v-model="viewerIndex" :photos="shown" :has-more="!solo && hasNextPage" :src="currentDetail?.display_url ?? currentDetail?.links?.url" :failed="detail.isError.value" @more="more">
+      <template #panel="{ photo }"><MyPhotoPanel :detail="currentDetail" @album="openAlbum([photo.key])" @share="openShare([photo.key])" @delete="del([photo.key])" @open="openKey" /></template>
     </PhotoViewer>
     <AlbumPicker v-model:open="albumOpen" :count="target.length" @pick="addToAlbum" />
     <ShareDialog v-model:open="shareOpen" :keys="target" />

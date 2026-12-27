@@ -1,16 +1,19 @@
 export interface Env {
   /** Pages 自带的静态文件 */
   ASSETS: Fetcher
-  /** V3 站点地址，默认 https://img.css.sd */
+  /** V3 站点地址，必填，如 https://img.example.com */
   LSKY_ORIGIN?: string
   /** 与源站 OpenResty 约定的密钥，配置后源站才会采信访客真实 IP */
   LEAF_PROXY_KEY?: string
 }
 
-export const originOf = (env: Env) => (env.LSKY_ORIGIN || 'https://img.css.sd').replace(/\/$/, '')
+export const originOf = (env: Env) => (env.LSKY_ORIGIN ?? '').trim().replace(/\/+$/, '')
 
 /** 把请求转发到 V3 站点。会话 Cookie 不带 Domain，经这里返回后自然归属当前域名 */
 export async function proxy(request: Request, env: Env): Promise<Response> {
+  if (!originOf(env)) {
+    return Response.json({ message: '还没有配置图床地址：请在 Cloudflare Pages 的环境变量里设置 LSKY_ORIGIN，然后重新部署。' }, { status: 503 })
+  }
   const url = new URL(request.url)
   const headers = new Headers(request.headers)
   for (const k of ['host', 'cf-connecting-ip', 'cf-ray', 'cf-visitor', 'cf-ipcountry', 'cf-worker', 'x-forwarded-for',

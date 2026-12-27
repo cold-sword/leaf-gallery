@@ -10,6 +10,8 @@ type Status = 'queued' | 'captcha' | 'uploading' | 'processing' | 'done' | 'erro
 export interface UploadItem {
   id: number
   file: File
+  /** 从网址上传时由服务器下载，file 是空的 */
+  url: string | null
   preview: string
   status: Status
   /** 0..1 */
@@ -23,9 +25,11 @@ export interface UploadItem {
 const CHUNK = 4 * 1024 * 1024        // 服务端单个分片上限
 const CHUNK_FROM = 8 * 1024 * 1024   // 超过这个大小改用分片
 const PARALLEL = 3
+const URL_PARALLEL = 2               // 服务端限制每人同时下载 2 项
 
 export const uploads = ref<UploadItem[]>([])
 export const drawerOpen = ref(false)
+export const urlDialogOpen = ref(false)
 /** 当前页面所在的相册，新上传的图片会放进去 */
 export const targetAlbum = ref<string | null>(null)
 
@@ -48,11 +52,23 @@ export function addFiles(files: Iterable<File>) {
   const needCaptcha = !user.value && has('guest_upload_captcha')
   for (const file of images) {
     const item: UploadItem = reactive({
-      id: ++seq, file, preview: URL.createObjectURL(file), status: needCaptcha ? 'captcha' : 'queued', progress: 0, error: '',
+      id: ++seq, file, url: null, preview: URL.createObjectURL(file), status: needCaptcha ? 'captcha' : 'queued', progress: 0, error: '',
       album: user.value ? targetAlbum.value : null, result: null, xhr: null,
     })
     if (file.size > uploadMax.value) fail(item, `文件超过 ${bytes(uploadMax.value, 1024)} 的上限`)
     uploads.value.unshift(item)
+  }
+  drawerOpen.value = true
+  pump()
+}
+
+export function addUrls(urls: string[]) {
+  for (const url of urls) {
+    let name = url.split(/[?#]/)[0].split('/').pop() || url
+    try { name = decodeURIComponent(name) } catch { /* 不是 UTF-8 编码，显示原样 */ }
+    uploads.value.unshift(reactive({
+      id: ++seq, file: new File([], name), url, preview: '', status: 'queued', progress: 0, error: '', album: targetAlbum.value, result: null, xhr: null,
+    }) as UploadItem)
   }
   drawerOpen.value = true
   pump()
@@ -64,10 +80,12 @@ function fail(item: UploadItem, error: string) {
 }
 
 function pump() {
-  const running = uploads.value.filter((u) => u.status === 'uploading' || u.status === 'processing').length
-  // 列表是新的在前，从后往前取以保持选择顺序
-  const next = uploads.value.filter((u) => u.status === 'queued').reverse().slice(0, Math.max(0, PARALLEL - running))
-  for (const item of next) void run(item)
+  for (const [isUrl, limit] of [[false, PARALLEL], [true, URL_PARALLEL]] as const) {
+    const list = uploads.value.filter((u) => !!u.url === isUrl)
+    const running = list.filter((u) => u.status === 'uploading' || u.status === 'processing').length
+    // 列表是新的在前，从后往前取以保持选择顺序
+    for (const item of list.filter((u) => u.status === 'queued').reverse().slice(0, Math.max(0, limit - running))) void run(item)
+  }
 }
 
 /** 游客每上传一张都要一次人机验证 */
@@ -81,7 +99,8 @@ async function run(item: UploadItem, captcha?: string) {
   item.progress = 0
   item.error = ''
   try {
-    if (user.value && item.file.size > CHUNK_FROM) await chunked(item)
+    if (item.url) await fromUrl(item, item.url)
+    else if (user.value && item.file.size > CHUNK_FROM) await chunked(item)
     else await direct(item, captcha)
     item.status = 'done'
     item.progress = 1
@@ -96,6 +115,12 @@ async function run(item: UploadItem, captcha?: string) {
     item.xhr = null
     pump()
   }
+}
+
+async function fromUrl(item: UploadItem, url: string) {
+  const { results: [r] } = await call(api.POST('/photos/from-url', { body: { urls: [url], on_duplicate: 'reuse', ...(item.album ? { album: item.album } : {}) } }))
+  if (!('links' in r.body)) throw toApiError(r.status, r.body, String(r.retry_after ?? ''))
+  item.result = r.body
 }
 
 /** fetch 拿不到上传进度，这里用 XHR */
@@ -188,7 +213,7 @@ export function retry(item: UploadItem) {
 export function remove(item: UploadItem) {
   uploads.value = uploads.value.filter((u) => u.id !== item.id)
   item.xhr?.abort()
-  URL.revokeObjectURL(item.preview)
+  if (item.preview) URL.revokeObjectURL(item.preview)
   pump()
 }
 

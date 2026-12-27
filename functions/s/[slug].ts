@@ -5,7 +5,7 @@ const BOTS = /bot|crawler|spider|facebookexternalhit|whatsapp|telegram|discord|s
 
 export const onRequestGet: PagesFunction<Env, 'slug'> = async ({ request, env, params }) => {
   const page = await env.ASSETS.fetch(new URL('/', request.url))
-  if (!BOTS.test(request.headers.get('user-agent') || '')) return page
+  if (!originOf(env) || !BOTS.test(request.headers.get('user-agent') || '')) return page
   const res = await fetch(`${originOf(env)}/api/v3/public/shares/${encodeURIComponent(String(params.slug))}?per_page=1`, {
     headers: { accept: 'application/json' },
   })

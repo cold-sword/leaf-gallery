@@ -55,7 +55,7 @@ onBeforeUnmount(() => {
 <template>
   <div v-if="route.name !== 'home'" class="leaf-ambient pointer-events-none fixed inset-0 -z-10" aria-hidden="true" />
   <AppHeader />
-  <RouterView v-slot="{ Component }"><component :is="Component" :key="String(route.matched[0]?.path) + (route.params.albumKey ?? route.params.slug ?? '')" /></RouterView>
+  <RouterView v-slot="{ Component }"><component :is="Component" :key="String(route.matched[0]?.path) + JSON.stringify(route.params)" /></RouterView>
   <AppFooter v-if="!route.meta.bare" />
   <UploadDrawer />
   <ConfirmHost />
