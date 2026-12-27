@@ -2,6 +2,8 @@
 
 兰空图床 Lsky Pro+ **V3** 的独立前端，绿叶主题。用 Vue 3、Vite、Tailwind 4、Reka UI 和 TanStack Query 写成，部署在 Cloudflare Pages，直接使用你自己图床的账号和数据。
 
+演示：<https://lsky.css.sd>
+
 ## 功能
 
 - 首页：飘叶与滚动动画，全站图片数、存储和运营天数
@@ -49,3 +51,9 @@ npm run api:sync       # 从图床重新生成接口类型，用到的接口缺�
 新增页面时，要把路径同步加到 `public/_redirects`。
 
 GitHub Actions 每天比对一次 V3 接口。需要在仓库的 Settings → Secrets and variables → Actions → Variables 里添加 `LSKY_ORIGIN`，不填则跳过。
+
+GitHub 会停用公开仓库里 60 天没有新提交的定时任务，停用后到 Actions 页面重新启用即可。
+
+## 许可证
+
+[MIT](LICENSE)。本项目是第三方前端，与 Lsky Pro 官方无关，不包含图床程序，使用前需要自行取得 Lsky Pro+ 的授权。
