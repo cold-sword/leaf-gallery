@@ -1,0 +1,6289 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Lsky Pro+ V3 (used subset)",
+    "version": "3"
+  },
+  "paths": {
+    "/albums/{key}": {
+      "delete": {
+        "operationId": "library.albums.destroy",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "albums:write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9]{12}$"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/NoContent"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      },
+      "get": {
+        "operationId": "library.albums.show",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "albums:read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9]{12}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Album"
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      },
+      "patch": {
+        "operationId": "library.albums.update",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "albums:write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9]{12}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "maxLength": 255
+                  },
+                  "description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 2000
+                  },
+                  "cover": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 12,
+                    "maxLength": 12,
+                    "pattern": "^[A-Za-z0-9]+$"
+                  },
+                  "rules": {
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/AlbumRules"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/NoContent"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          }
+        }
+      }
+    },
+    "/explore/photos/{key}/like": {
+      "delete": {
+        "operationId": "community.photo_likes.destroy",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9]{12}$",
+              "minLength": 12,
+              "maxLength": 12
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommunityLike"
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      },
+      "put": {
+        "operationId": "community.photo_likes.update",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9]{12}$",
+              "minLength": 12,
+              "maxLength": 12
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommunityLike"
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/shares/{slug}": {
+      "delete": {
+        "operationId": "library.shares.destroy",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "shares:write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^([A-Za-z0-9]{12}|[0-9a-f]{32})$"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/NoContent"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/agreements": {
+      "get": {
+        "operationId": "account.agreements.index",
+        "security": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/SignupAgreement"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/albums": {
+      "get": {
+        "operationId": "library.albums.index",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "albums:read"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AlbumList"
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        }
+      },
+      "post": {
+        "operationId": "library.albums.store",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "albums:write"
+            ]
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "maxLength": 255
+                  },
+                  "description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 2000
+                  },
+                  "rules": {
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/AlbumRules"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Album"
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          }
+        }
+      }
+    },
+    "/bootstrap": {
+      "get": {
+        "operationId": "api.bootstrap.show",
+        "security": [
+          {},
+          {
+            "session": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BootstrapResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/captcha": {
+      "get": {
+        "operationId": "account.captcha.show",
+        "security": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaptchaWidget"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/photos": {
+      "get": {
+        "operationId": "library.photos.index",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "photos:read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GalleryQuery"
+          },
+          {
+            "$ref": "#/components/parameters/GallerySort"
+          },
+          {
+            "$ref": "#/components/parameters/GalleryTimezone"
+          },
+          {
+            "$ref": "#/components/parameters/GalleryFilterAlbum"
+          },
+          {
+            "$ref": "#/components/parameters/GalleryFilterTag"
+          },
+          {
+            "$ref": "#/components/parameters/GalleryFilterCategory"
+          },
+          {
+            "$ref": "#/components/parameters/GalleryFilterFormat"
+          },
+          {
+            "$ref": "#/components/parameters/GalleryFilterMonth"
+          },
+          {
+            "$ref": "#/components/parameters/GalleryFilterMonthBy"
+          },
+          {
+            "$ref": "#/components/parameters/GalleryInclude"
+          },
+          {
+            "$ref": "#/components/parameters/GalleryFilterCreatedFrom"
+          },
+          {
+            "$ref": "#/components/parameters/GalleryFilterCreatedUntil"
+          },
+          {
+            "$ref": "#/components/parameters/GalleryFilterTakenFrom"
+          },
+          {
+            "$ref": "#/components/parameters/GalleryFilterTakenUntil"
+          },
+          {
+            "$ref": "#/components/parameters/GalleryCursor"
+          },
+          {
+            "$ref": "#/components/parameters/GalleryPerPage"
+          },
+          {
+            "$ref": "#/components/parameters/ExportFormat"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalleryPhotoList"
+                }
+              },
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+                "schema": {
+                  "$ref": "#/components/schemas/Binary"
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "$ref": "#/components/schemas/CsvText"
+                }
+              }
+            },
+            "headers": {
+              "Content-Disposition": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          }
+        }
+      },
+      "post": {
+        "operationId": "library.photos.store",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "photos:upload"
+            ]
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "contentMediaType": "application/octet-stream"
+                  },
+                  "storage": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9223372036854776000
+                  },
+                  "album": {
+                    "type": "string",
+                    "minLength": 12,
+                    "maxLength": 12,
+                    "pattern": "^[A-Za-z0-9]{12}$"
+                  },
+                  "expires_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "on_duplicate": {
+                    "type": "string",
+                    "enum": [
+                      "ask",
+                      "allow",
+                      "reuse"
+                    ],
+                    "default": "ask"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadedPhoto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadedPhoto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/UploadForbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/DuplicateUploadError"
+                    },
+                    {
+                      "allOf": [
+                        {
+                          "$ref": "#/components/schemas/Error"
+                        },
+                        {
+                          "properties": {
+                            "code": {
+                              "not": {
+                                "const": "duplicate"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "description": ""
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "422": {
+            "$ref": "#/components/responses/UploadRejected"
+          },
+          "429": {
+            "$ref": "#/components/responses/UploadRateLimited"
+          }
+        }
+      }
+    },
+    "/photos/{key}": {
+      "get": {
+        "operationId": "library.photos.show",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "photos:read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/PhotoKey"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalleryPhotoDetail"
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      },
+      "patch": {
+        "operationId": "library.photos.update",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "photos:write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/PhotoKey"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PhotoUpdateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/NoContent"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          }
+        }
+      }
+    },
+    "/photos/{key}/listing": {
+      "get": {
+        "operationId": "community.photo_listings.show",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9]{12}$",
+              "minLength": 12,
+              "maxLength": 12
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommunityListing"
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      },
+      "put": {
+        "operationId": "community.photo_listings.update",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9]{12}$",
+              "minLength": 12,
+              "maxLength": 12
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommunityListingInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommunityListing"
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          }
+        }
+      }
+    },
+    "/public/explore": {
+      "get": {
+        "operationId": "community.explore.index",
+        "security": [
+          {},
+          {
+            "session": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "filter[tag]",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "-listed_at",
+                "-like_count",
+                "-featured_at"
+              ],
+              "default": "-listed_at"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommunityPhotoPage"
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          }
+        }
+      }
+    },
+    "/public/explore/photos/{key}": {
+      "get": {
+        "operationId": "community.explore.photos.show",
+        "security": [
+          {},
+          {
+            "session": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9]{12}$",
+              "minLength": 12,
+              "maxLength": 12
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommunityPhotoDetail"
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/public/explore/tags": {
+      "get": {
+        "operationId": "community.explore.tags.index",
+        "security": [],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CommunityTag"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          }
+        }
+      }
+    },
+    "/public/shares/{slug}": {
+      "get": {
+        "operationId": "library.public_shares.show",
+        "security": [],
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^([A-Za-z0-9]{12}|[0-9a-f]{32})$"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ShareCursor"
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicShare"
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShareLocked"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          }
+        }
+      }
+    },
+    "/public/shares/{slug}/photos/{key}": {
+      "get": {
+        "operationId": "library.public_shares.photos.show",
+        "security": [],
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^([A-Za-z0-9]{12}|[0-9a-f]{32})$"
+            }
+          },
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9]{12}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicSharePhotoDetail"
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShareLocked"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/shares": {
+      "get": {
+        "operationId": "library.shares.index",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "shares:read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ShareCursor"
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShareList"
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          }
+        }
+      },
+      "post": {
+        "operationId": "library.shares.store",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "shares:write",
+              "photos:read"
+            ]
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "keys": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "minLength": 12,
+                      "maxLength": 12,
+                      "pattern": "^[A-Za-z0-9]+$"
+                    }
+                  },
+                  "album": {
+                    "type": "string",
+                    "minLength": 12,
+                    "maxLength": 12,
+                    "pattern": "^[A-Za-z0-9]+$"
+                  },
+                  "title": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 255
+                  },
+                  "access_code": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^[A-Za-z0-9]{4,32}$"
+                  },
+                  "expires_at": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date-time"
+                  }
+                },
+                "oneOf": [
+                  {
+                    "required": [
+                      "keys"
+                    ],
+                    "not": {
+                      "required": [
+                        "album"
+                      ]
+                    }
+                  },
+                  {
+                    "required": [
+                      "album"
+                    ],
+                    "not": {
+                      "required": [
+                        "keys"
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShareDetail"
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          }
+        }
+      }
+    },
+    "/uploads/{id}": {
+      "get": {
+        "operationId": "library.upload_sessions.show",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "photos:upload"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadedPhoto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadProgress"
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "410": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "422": {
+            "$ref": "#/components/responses/UploadRejected"
+          }
+        }
+      },
+      "patch": {
+        "operationId": "library.upload_sessions.update",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "photos:upload"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TusResumable"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Upload-Offset",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "application/offset+octet-stream"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/offset+octet-stream": {
+              "schema": {
+                "$ref": "#/components/schemas/Binary"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "headers": {
+              "Tus-Resumable": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "1.0.0"
+                  ]
+                }
+              },
+              "Upload-Offset": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "Upload-Expires": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Upload-State": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "completed",
+                    "failed"
+                  ]
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "headers": {
+              "Upload-Offset": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "Upload-Expires": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "412": {
+            "headers": {
+              "Tus-Version": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Tus-Resumable": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "1.0.0"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "503": {
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Upload-State": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "open",
+                    "completed",
+                    "failed"
+                  ]
+                }
+              },
+              "Upload-Expires": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "operationId": "account.sessions.store",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "username",
+                  "password"
+                ],
+                "properties": {
+                  "username": {
+                    "type": "string",
+                    "maxLength": 255
+                  },
+                  "password": {
+                    "type": "string"
+                  },
+                  "remember": {
+                    "type": "boolean",
+                    "default": false
+                  },
+                  "captcha": {
+                    "type": "string",
+                    "maxLength": 2048
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionUser"
+                }
+              }
+            },
+            "description": ""
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionTwoFactorPending"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "description": ""
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "operationId": "account.sessions.destroy",
+        "security": [],
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/NoContent"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        }
+      }
+    },
+    "/auth/password/forgot": {
+      "post": {
+        "operationId": "account.password_reset_codes.store",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "channel",
+                  "target"
+                ],
+                "properties": {
+                  "channel": {
+                    "$ref": "#/components/schemas/VerificationCodeChannel"
+                  },
+                  "target": {
+                    "type": "string",
+                    "maxLength": 254
+                  },
+                  "captcha": {
+                    "type": "string",
+                    "maxLength": 2048
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/NoContent"
+          },
+          "403": {
+            "$ref": "#/components/responses/CsrfMismatch"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "description": ""
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/auth/password/reset": {
+      "post": {
+        "operationId": "account.password_resets.store",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "channel",
+                  "target",
+                  "code",
+                  "password",
+                  "password_confirmation"
+                ],
+                "properties": {
+                  "channel": {
+                    "$ref": "#/components/schemas/VerificationCodeChannel"
+                  },
+                  "target": {
+                    "type": "string",
+                    "maxLength": 254
+                  },
+                  "code": {
+                    "type": "string",
+                    "maxLength": 16
+                  },
+                  "password": {
+                    "type": "string",
+                    "minLength": 8
+                  },
+                  "password_confirmation": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/NoContent"
+          },
+          "403": {
+            "$ref": "#/components/responses/CsrfMismatch"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          }
+        }
+      }
+    },
+    "/auth/register": {
+      "post": {
+        "operationId": "account.registrations.store",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "username"
+                ],
+                "properties": {
+                  "username": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9_-]{2,31}$"
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  "password": {
+                    "type": "string",
+                    "minLength": 8
+                  },
+                  "password_confirmation": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string",
+                    "maxLength": 254
+                  },
+                  "email_code": {
+                    "type": "string",
+                    "maxLength": 16
+                  },
+                  "phone": {
+                    "type": "string"
+                  },
+                  "phone_code": {
+                    "type": "string",
+                    "maxLength": 16
+                  },
+                  "invite_code": {
+                    "type": "string",
+                    "pattern": "^[0-9A-Za-z]{8}$"
+                  },
+                  "agreements": {
+                    "type": "array",
+                    "maxItems": 2,
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "type",
+                        "version"
+                      ],
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "terms",
+                            "privacy"
+                          ]
+                        },
+                        "version": {
+                          "type": "string",
+                          "maxLength": 32
+                        }
+                      }
+                    }
+                  },
+                  "captcha": {
+                    "type": "string",
+                    "maxLength": 2048
+                  },
+                  "oauth": {
+                    "type": "boolean",
+                    "default": false
+                  },
+                  "remember": {
+                    "type": "boolean",
+                    "default": false
+                  }
+                },
+                "dependentRequired": {
+                  "password": [
+                    "password_confirmation"
+                  ],
+                  "phone": [
+                    "phone_code"
+                  ],
+                  "phone_code": [
+                    "phone"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionUser"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "description": ""
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/auth/register/code": {
+      "post": {
+        "operationId": "account.registration_codes.store",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "channel",
+                  "target"
+                ],
+                "properties": {
+                  "channel": {
+                    "$ref": "#/components/schemas/VerificationCodeChannel"
+                  },
+                  "target": {
+                    "type": "string",
+                    "maxLength": 254
+                  },
+                  "captcha": {
+                    "type": "string",
+                    "maxLength": 2048
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/NoContent"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "description": ""
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/auth/two-factor": {
+      "post": {
+        "operationId": "account.two_factor.login.store",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "maxLength": 16
+                  },
+                  "recovery_code": {
+                    "type": "string",
+                    "maxLength": 32
+                  }
+                },
+                "oneOf": [
+                  {
+                    "required": [
+                      "code"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "recovery_code"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionUser"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/captcha/challenges": {
+      "post": {
+        "operationId": "account.captcha_challenges.store",
+        "security": [],
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaptchaChallenge"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "$ref": "#/components/responses/CsrfMismatch"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/photos/batch": {
+      "post": {
+        "operationId": "library.batches.store",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "photos:write"
+            ]
+          },
+          {
+            "bearer": [
+              "photos:read"
+            ]
+          },
+          {
+            "bearer": [
+              "albums:write"
+            ]
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PhotoBatchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhotoTrashResults"
+                }
+              }
+            },
+            "description": ""
+          },
+          "202": {
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhotoBatchAccepted"
+                }
+              }
+            },
+            "description": ""
+          },
+          "204": {
+            "$ref": "#/components/responses/NoContent"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/photos/links": {
+      "post": {
+        "operationId": "library.photo_links.store",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "photos:read"
+            ]
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PhotoLinksRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/PhotoLinkEntry"
+                      }
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          }
+        }
+      }
+    },
+    "/public/guest-uploads": {
+      "post": {
+        "operationId": "library.guest_uploads.store",
+        "security": [],
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GuestUploadedPhoto"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "422": {
+            "$ref": "#/components/responses/UploadRejected"
+          },
+          "429": {
+            "$ref": "#/components/responses/UploadRateLimited"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "contentMediaType": "application/octet-stream"
+                  },
+                  "storage": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9223372036854776000
+                  },
+                  "expires_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "captcha": {
+                    "type": "string",
+                    "maxLength": 2048
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/public/shares/{slug}/unlock": {
+      "post": {
+        "operationId": "library.public_shares.unlock.store",
+        "security": [],
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^([A-Za-z0-9]{12}|[0-9a-f]{32})$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "access_code"
+                ],
+                "properties": {
+                  "access_code": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9]{4,32}$"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "headers": {
+              "Set-Cookie": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "$ref": "#/components/responses/CsrfMismatch"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/uploads": {
+      "post": {
+        "operationId": "library.upload_sessions.store",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "photos:upload"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TusResumable"
+          },
+          {
+            "name": "Upload-Length",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "Upload-Metadata",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "headers": {
+              "Tus-Resumable": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "1.0.0"
+                  ]
+                }
+              },
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Upload-Offset": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Upload-Expires": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/UploadForbidden"
+          },
+          "412": {
+            "headers": {
+              "Tus-Version": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Tus-Resumable": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "1.0.0"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": ""
+          },
+          "422": {
+            "$ref": "#/components/responses/UploadRejected"
+          },
+          "429": {
+            "$ref": "#/components/responses/UploadRateLimited"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "responses": {
+      "Conflict": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "description": ""
+      },
+      "CsrfMismatch": {
+        "headers": {
+          "X-CSRF-Error": {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "token-mismatch"
+              ]
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "description": ""
+      },
+      "Forbidden": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "description": ""
+      },
+      "NoContent": {
+        "description": ""
+      },
+      "NotFound": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "description": ""
+      },
+      "Unauthorized": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "description": ""
+      },
+      "UploadForbidden": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "description": ""
+      },
+      "UploadRateLimited": {
+        "headers": {
+          "Retry-After": {
+            "schema": {
+              "type": "integer"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "description": ""
+      },
+      "UploadRejected": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/CapacityExceededError"
+                },
+                {
+                  "$ref": "#/components/schemas/ImageQuotaExceededError"
+                },
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                      "properties": {
+                        "code": {
+                          "not": {
+                            "enum": [
+                              "capacity_exceeded",
+                              "image_quota_exceeded"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "description": ""
+      },
+      "ValidationFailed": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "description": ""
+      }
+    },
+    "schemas": {
+      "Album": {
+        "type": "object",
+        "required": [
+          "key",
+          "name",
+          "description",
+          "is_smart",
+          "rules",
+          "photo_count",
+          "cover",
+          "cover_key",
+          "created_at",
+          "updated_at"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "is_smart": {
+            "type": "boolean"
+          },
+          "rules": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AlbumRules"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "photo_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "cover": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AlbumCover"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cover_key": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "AlbumCondition": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "field",
+              "value"
+            ],
+            "properties": {
+              "field": {
+                "const": "tag"
+              },
+              "value": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "field",
+              "value"
+            ],
+            "properties": {
+              "field": {
+                "const": "format"
+              },
+              "value": {
+                "type": "string",
+                "enum": [
+                  "jpg",
+                  "png",
+                  "gif",
+                  "webp",
+                  "avif",
+                  "bmp",
+                  "tiff",
+                  "heic",
+                  "svg",
+                  "ico"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "field",
+              "value"
+            ],
+            "properties": {
+              "field": {
+                "const": "category"
+              },
+              "value": {
+                "$ref": "#/components/schemas/AlbumPhotoCategory"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "field",
+              "timezone"
+            ],
+            "properties": {
+              "field": {
+                "const": "created_at"
+              },
+              "from": {
+                "type": "string",
+                "format": "date"
+              },
+              "until": {
+                "type": "string",
+                "format": "date"
+              },
+              "timezone": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "field"
+            ],
+            "properties": {
+              "field": {
+                "const": "taken_at"
+              },
+              "from": {
+                "type": "string",
+                "format": "date"
+              },
+              "until": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          }
+        ],
+        "discriminator": {
+          "propertyName": "field"
+        }
+      },
+      "AlbumCover": {
+        "type": "object",
+        "required": [
+          "key",
+          "thumbnail"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "thumbnail": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "AlbumList": {
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Album"
+            }
+          }
+        }
+      },
+      "AlbumPhotoCategory": {
+        "type": "string",
+        "enum": [
+          "screenshot",
+          "document",
+          "photo",
+          "illustration",
+          "other"
+        ]
+      },
+      "AlbumRules": {
+        "type": "object",
+        "required": [
+          "match",
+          "conditions"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "match": {
+            "type": "string",
+            "enum": [
+              "all",
+              "any"
+            ]
+          },
+          "conditions": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 20,
+            "items": {
+              "$ref": "#/components/schemas/AlbumCondition"
+            }
+          }
+        }
+      },
+      "Binary": {
+        "type": "string",
+        "format": "binary"
+      },
+      "BootstrapNavItem": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          },
+          "group_label": {
+            "type": "string"
+          },
+          "order": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "path",
+          "group",
+          "group_label",
+          "order"
+        ]
+      },
+      "BootstrapResponse": {
+        "type": "object",
+        "properties": {
+          "site": {
+            "$ref": "#/components/schemas/BootstrapSite"
+          },
+          "license": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LicenseState"
+              }
+            ]
+          },
+          "setup_required": {
+            "type": "boolean"
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "upload_max_bytes": {
+            "type": "integer"
+          },
+          "registration": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "email_verification": {
+                    "type": "boolean"
+                  },
+                  "phone_verification": {
+                    "type": "boolean"
+                  },
+                  "captcha": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "code",
+                      "register",
+                      null
+                    ]
+                  }
+                },
+                "required": [
+                  "email_verification",
+                  "phone_verification",
+                  "captcha"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "user": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/BootstrapUser"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "impersonation": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "impersonator": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer"
+                      },
+                      "username": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "username",
+                      "name"
+                    ]
+                  },
+                  "started_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "expires_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                },
+                "required": [
+                  "impersonator",
+                  "started_at",
+                  "expires_at"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "unread_notifications": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "abilities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "token_abilities": {
+            "oneOf": [
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/BootstrapTokenAbility"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "demo": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "password": {
+                    "type": "string"
+                  },
+                  "accounts": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "username": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "role": {
+                          "type": "string",
+                          "enum": [
+                            "admin",
+                            "user"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "username",
+                        "name",
+                        "role"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "password",
+                  "accounts"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "nav": {
+            "type": "object",
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/BootstrapNavItem"
+                }
+              },
+              "settings": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/BootstrapNavItem"
+                }
+              },
+              "admin": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/BootstrapNavItem"
+                }
+              }
+            },
+            "required": [
+              "items",
+              "settings",
+              "admin"
+            ]
+          }
+        },
+        "required": [
+          "site",
+          "license",
+          "setup_required",
+          "features",
+          "upload_max_bytes",
+          "registration",
+          "user",
+          "impersonation",
+          "unread_notifications",
+          "abilities",
+          "token_abilities",
+          "demo",
+          "nav"
+        ]
+      },
+      "BootstrapSite": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "seo_title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "logo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "favicon": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "theme_color": {
+            "type": "string"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "home_mode": {
+            "type": "string",
+            "enum": [
+              "landing",
+              "explore",
+              "login"
+            ]
+          },
+          "explore_access": {
+            "type": "string",
+            "enum": [
+              "off",
+              "login",
+              "public"
+            ]
+          },
+          "custom_css": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "custom_head": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "footer": {
+            "type": "object",
+            "required": [
+              "copyright",
+              "icp_number",
+              "police_number",
+              "police_icon",
+              "links"
+            ],
+            "properties": {
+              "copyright": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "icp_number": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "police_number": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "police_icon": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "links": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "name",
+                    "url",
+                    "icon"
+                  ],
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string"
+                    },
+                    "icon": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "appearance": {
+            "type": "object",
+            "required": [
+              "color_schemes",
+              "heading_font",
+              "body_font",
+              "radius",
+              "button",
+              "shadow",
+              "border",
+              "density",
+              "login_layout",
+              "login_backgrounds",
+              "login_video",
+              "login_title",
+              "login_intro",
+              "login_effect",
+              "login_effect_html",
+              "login_effect_css",
+              "login_effect_js",
+              "login_effect_mobile"
+            ],
+            "properties": {
+              "color_schemes": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 4,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "name",
+                    "background",
+                    "text",
+                    "accent"
+                  ],
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "background": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "accent": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "heading_font": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "body_font": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "radius": {
+                "type": "string",
+                "enum": [
+                  "small",
+                  "standard",
+                  "large"
+                ]
+              },
+              "button": {
+                "type": "string",
+                "enum": [
+                  "solid",
+                  "outline"
+                ]
+              },
+              "shadow": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "soft",
+                  "standard",
+                  "strong"
+                ]
+              },
+              "border": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "float",
+                  "all"
+                ]
+              },
+              "density": {
+                "type": "string",
+                "enum": [
+                  "compact",
+                  "standard",
+                  "spacious"
+                ]
+              },
+              "login_layout": {
+                "type": "string",
+                "enum": [
+                  "centered",
+                  "split",
+                  "fullscreen"
+                ]
+              },
+              "login_backgrounds": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "image"
+                  ],
+                  "properties": {
+                    "image": {
+                      "type": "string"
+                    },
+                    "mobile_image": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "login_video": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "login_title": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "login_intro": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "login_effect": {
+                "type": "boolean"
+              },
+              "login_effect_html": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "login_effect_css": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "login_effect_js": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "login_effect_mobile": {
+                "type": "string",
+                "enum": [
+                  "run",
+                  "off"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "name",
+          "seo_title",
+          "url",
+          "version",
+          "logo",
+          "favicon",
+          "theme_color",
+          "timezone",
+          "home_mode",
+          "explore_access",
+          "custom_css",
+          "custom_head",
+          "footer",
+          "appearance"
+        ]
+      },
+      "BootstrapTokenAbility": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "default_checked": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "key",
+          "name",
+          "default_checked"
+        ]
+      },
+      "BootstrapUser": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "username": {
+            "type": "string"
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "email_verified_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "phone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "phone_verified_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "name": {
+            "type": "string"
+          },
+          "admin_role_id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "banned"
+            ]
+          },
+          "used_bytes": {
+            "type": "integer"
+          },
+          "used_images": {
+            "type": "integer"
+          },
+          "last_login_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "last_login_ip": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "two_factor_enabled": {
+            "type": "boolean"
+          },
+          "invite_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "deletion_requested_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "has_password": {
+            "type": "boolean"
+          },
+          "is_super_admin": {
+            "type": "boolean"
+          },
+          "avatar_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "preferences": {
+            "type": "object",
+            "properties": {
+              "appearance": {
+                "type": "object"
+              },
+              "upload": {
+                "type": "object"
+              },
+              "gallery": {
+                "type": "object"
+              },
+              "tables": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "appearance",
+              "upload",
+              "gallery",
+              "tables"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "username",
+          "email",
+          "email_verified_at",
+          "phone",
+          "phone_verified_at",
+          "name",
+          "admin_role_id",
+          "status",
+          "used_bytes",
+          "used_images",
+          "last_login_at",
+          "last_login_ip",
+          "two_factor_enabled",
+          "invite_code",
+          "deletion_requested_at",
+          "created_at",
+          "updated_at",
+          "has_password",
+          "is_super_admin",
+          "avatar_url",
+          "preferences"
+        ]
+      },
+      "CapacityExceededError": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Error"
+          },
+          {
+            "type": "object",
+            "required": [
+              "code",
+              "excess_bytes"
+            ],
+            "properties": {
+              "excess_bytes": {
+                "type": "integer"
+              },
+              "code": {
+                "type": "string",
+                "const": "capacity_exceeded"
+              }
+            }
+          }
+        ]
+      },
+      "CaptchaChallenge": {
+        "type": "object",
+        "required": [
+          "id",
+          "image",
+          "expires_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "CaptchaWidget": {
+        "type": "object",
+        "required": [
+          "provider",
+          "site_key",
+          "scenes"
+        ],
+        "properties": {
+          "provider": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "local",
+              "turnstile",
+              null
+            ]
+          },
+          "site_key": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scenes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "register",
+                "login",
+                "password_forgot"
+              ]
+            }
+          }
+        }
+      },
+      "CommunityAuthor": {
+        "type": "object",
+        "required": [
+          "username",
+          "name",
+          "avatar_url"
+        ],
+        "properties": {
+          "username": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "avatar_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "CommunityLike": {
+        "type": "object",
+        "required": [
+          "liked",
+          "like_count"
+        ],
+        "properties": {
+          "liked": {
+            "type": "boolean"
+          },
+          "like_count": {
+            "type": "integer"
+          }
+        }
+      },
+      "CommunityListing": {
+        "type": "object",
+        "required": [
+          "listed",
+          "listed_at",
+          "like_count"
+        ],
+        "properties": {
+          "listed": {
+            "type": "boolean"
+          },
+          "listed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "like_count": {
+            "type": "integer"
+          }
+        }
+      },
+      "CommunityListingInput": {
+        "type": "object",
+        "required": [
+          "listed"
+        ],
+        "properties": {
+          "listed": {
+            "type": "boolean"
+          }
+        }
+      },
+      "CommunityPhoto": {
+        "type": "object",
+        "required": [
+          "key",
+          "revision",
+          "name",
+          "ext",
+          "size",
+          "width",
+          "height",
+          "color",
+          "is_animated",
+          "is_ai_generated",
+          "created_at",
+          "taken_at",
+          "listed_at",
+          "thumbnail",
+          "links_expires_at",
+          "like_count",
+          "is_liked",
+          "author"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "ext": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer"
+          },
+          "width": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "height": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "color": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "is_animated": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "is_ai_generated": {
+            "type": "boolean"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "taken_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "listed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "thumbnail": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "links_expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "like_count": {
+            "type": "integer"
+          },
+          "is_liked": {
+            "type": "boolean"
+          },
+          "author": {
+            "$ref": "#/components/schemas/CommunityAuthor"
+          }
+        }
+      },
+      "CommunityPhotoDetail": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CommunityPhoto"
+          },
+          {
+            "type": "object",
+            "required": [
+              "display_url",
+              "mime",
+              "taken_at_offset",
+              "links",
+              "exif",
+              "tags"
+            ],
+            "properties": {
+              "display_url": {
+                "type": "string"
+              },
+              "mime": {
+                "type": "string"
+              },
+              "taken_at_offset": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "links": {
+                "type": "object",
+                "required": [
+                  "url",
+                  "thumbnail",
+                  "preview"
+                ],
+                "properties": {
+                  "url": {
+                    "type": "string"
+                  },
+                  "thumbnail": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "preview": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "exif": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "make": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "model": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "lens": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "aperture": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "shutter": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "iso": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "CommunityPhotoPage": {
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CommunityPhoto"
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/CursorMeta"
+          }
+        }
+      },
+      "CommunityTag": {
+        "type": "object",
+        "required": [
+          "name",
+          "normalized_name",
+          "photo_count"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "normalized_name": {
+            "type": "string"
+          },
+          "photo_count": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "CsvText": {
+        "type": "string"
+      },
+      "CursorMeta": {
+        "type": "object",
+        "required": [
+          "next_cursor"
+        ],
+        "properties": {
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "DuplicateUploadError": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Error"
+          },
+          {
+            "type": "object",
+            "required": [
+              "code",
+              "key"
+            ],
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "code": {
+                "type": "string",
+                "const": "duplicate"
+              }
+            }
+          }
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "message",
+          "errors"
+        ],
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "errors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "code": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "GalleryDomainLinks": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "links": {
+            "$ref": "#/components/schemas/GalleryLinks"
+          }
+        },
+        "required": [
+          "id",
+          "url",
+          "links"
+        ]
+      },
+      "GalleryLinks": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "thumbnail": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "markdown": {
+            "type": "string"
+          },
+          "markdown_with_link": {
+            "type": "string"
+          },
+          "html": {
+            "type": "string"
+          },
+          "bbcode": {
+            "type": "string"
+          },
+          "preview": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "presets": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "url",
+          "thumbnail",
+          "markdown",
+          "markdown_with_link",
+          "html",
+          "bbcode",
+          "preview",
+          "presets"
+        ]
+      },
+      "GalleryPhoto": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "$ref": "#/components/schemas/PhotoKey"
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer"
+          },
+          "width": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "height": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "color": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ext": {
+            "type": "string"
+          },
+          "is_animated": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "is_ai_generated": {
+            "type": "boolean"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "taken_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "blocked"
+            ]
+          },
+          "blocked_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "file_state": {
+            "$ref": "#/components/schemas/PhotoFileState"
+          },
+          "deleted_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "thumbnail": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "albums": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "links": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/GalleryLinks"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "links_expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "key",
+          "revision",
+          "name",
+          "size",
+          "width",
+          "height",
+          "color",
+          "ext",
+          "is_animated",
+          "is_ai_generated",
+          "created_at",
+          "taken_at",
+          "status",
+          "blocked_reason",
+          "file_state",
+          "deleted_at",
+          "thumbnail",
+          "links",
+          "links_expires_at"
+        ]
+      },
+      "GalleryPhotoDetail": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "$ref": "#/components/schemas/PhotoKey"
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "original_name": {
+            "type": "string"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "category": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "screenshot",
+              "document",
+              "photo",
+              "illustration",
+              "other",
+              null
+            ]
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GalleryTagLabel"
+            }
+          },
+          "mime": {
+            "type": "string"
+          },
+          "ext": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer"
+          },
+          "width": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "height": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "is_animated": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "is_ai_generated": {
+            "type": "boolean"
+          },
+          "color": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "histogram": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PhotoHistogram"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "taken_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "taken_at_offset": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "exif": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "blocked"
+            ]
+          },
+          "blocked_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "file_state": {
+            "$ref": "#/components/schemas/PhotoFileState"
+          },
+          "links": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/GalleryLinks"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "links_expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "domain_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "display_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "storage": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "keep_original": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "keep_original"
+            ]
+          },
+          "domains": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GalleryDomainLinks"
+            }
+          },
+          "albums": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PhotoKey"
+            }
+          }
+        },
+        "required": [
+          "key",
+          "revision",
+          "name",
+          "original_name",
+          "description",
+          "category",
+          "tags",
+          "mime",
+          "ext",
+          "size",
+          "width",
+          "height",
+          "is_animated",
+          "is_ai_generated",
+          "color",
+          "histogram",
+          "created_at",
+          "expires_at",
+          "taken_at",
+          "taken_at_offset",
+          "exif",
+          "status",
+          "blocked_reason",
+          "file_state",
+          "links",
+          "links_expires_at",
+          "domain_id",
+          "display_url",
+          "storage",
+          "domains",
+          "albums"
+        ]
+      },
+      "GalleryPhotoList": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GalleryPhoto"
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/CursorMeta"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ]
+      },
+      "GalleryTagLabel": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      },
+      "GuestUploadedPhoto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/UploadedPhoto"
+          },
+          {
+            "type": "object",
+            "required": [
+              "deletion_url",
+              "expires_at"
+            ],
+            "properties": {
+              "deletion_url": {
+                "type": "string"
+              },
+              "expires_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              }
+            }
+          }
+        ]
+      },
+      "ImageQuotaExceededError": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Error"
+          },
+          {
+            "type": "object",
+            "required": [
+              "code",
+              "excess_images"
+            ],
+            "properties": {
+              "excess_images": {
+                "type": "integer"
+              },
+              "code": {
+                "type": "string",
+                "const": "image_quota_exceeded"
+              }
+            }
+          }
+        ]
+      },
+      "LicenseNotice": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "offline",
+              "expiring",
+              "expired",
+              "rejected"
+            ]
+          },
+          "days_left": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "days_left",
+          "code"
+        ]
+      },
+      "LicenseState": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "inactive",
+              "active",
+              "restricted"
+            ]
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "certificate_invalid",
+              "domain_mismatch",
+              "trial_expired",
+              "expired",
+              "revoked",
+              "account",
+              "unreachable",
+              null
+            ]
+          },
+          "notice": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/LicenseNotice"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "status",
+          "reason",
+          "notice"
+        ]
+      },
+      "PhotoBatchAccepted": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key"
+        ]
+      },
+      "PhotoBatchRequest": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "delete",
+              "reprocess",
+              "add_to_album",
+              "remove_from_album",
+              "tag",
+              "untag",
+              "download",
+              "migrate"
+            ]
+          },
+          "keys": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PhotoKey"
+            },
+            "minItems": 1,
+            "maxItems": 100,
+            "uniqueItems": true
+          },
+          "filter": {
+            "$ref": "#/components/schemas/PhotoSelectionFilter"
+          },
+          "selection": {
+            "$ref": "#/components/schemas/PhotoSelectionSteps"
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "-created_at",
+              "-taken_at",
+              "position",
+              "created_at",
+              "name",
+              "-name",
+              "size",
+              "-size"
+            ]
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "q": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 200
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "selection_version": {
+            "type": "string"
+          },
+          "album": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9]{12}$"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 32
+          },
+          "storage": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "required": [
+              "keys"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "filter"
+                  ]
+                },
+                {
+                  "required": [
+                    "selection"
+                  ]
+                },
+                {
+                  "required": [
+                    "sort"
+                  ]
+                },
+                {
+                  "required": [
+                    "timezone"
+                  ]
+                },
+                {
+                  "required": [
+                    "q"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "required": [
+              "filter",
+              "selection"
+            ],
+            "not": {
+              "required": [
+                "keys"
+              ]
+            }
+          }
+        ],
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "action"
+              ],
+              "properties": {
+                "action": {
+                  "enum": [
+                    "add_to_album",
+                    "remove_from_album"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "album"
+              ]
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "album"
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "action"
+              ],
+              "properties": {
+                "action": {
+                  "enum": [
+                    "tag",
+                    "untag"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "tags"
+              ]
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "tags"
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "action"
+              ],
+              "properties": {
+                "action": {
+                  "enum": [
+                    "migrate"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "storage"
+              ]
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "storage"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "PhotoFileState": {
+        "type": "string",
+        "enum": [
+          "ready",
+          "hidden",
+          "processing",
+          "needs_review"
+        ]
+      },
+      "PhotoHistogram": {
+        "type": "object",
+        "properties": {
+          "r": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            },
+            "minItems": 256,
+            "maxItems": 256
+          },
+          "g": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            },
+            "minItems": 256,
+            "maxItems": 256
+          },
+          "b": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            },
+            "minItems": 256,
+            "maxItems": 256
+          },
+          "luma": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            },
+            "minItems": 256,
+            "maxItems": 256
+          }
+        },
+        "required": [
+          "r",
+          "g",
+          "b",
+          "luma"
+        ]
+      },
+      "PhotoKey": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9]{12}$"
+      },
+      "PhotoLinkEntry": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "$ref": "#/components/schemas/PhotoKey"
+          },
+          "links": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/GalleryLinks"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "links_expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "key",
+          "links",
+          "links_expires_at"
+        ]
+      },
+      "PhotoLinksRequest": {
+        "type": "object",
+        "properties": {
+          "keys": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PhotoKey"
+            },
+            "minItems": 1,
+            "maxItems": 100,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "keys"
+        ]
+      },
+      "PhotoSelectionFilter": {
+        "type": "object",
+        "properties": {
+          "album": {
+            "$ref": "#/components/schemas/PhotoKey"
+          },
+          "tag": {
+            "type": [
+              "string",
+              "integer"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "screenshot",
+              "document",
+              "photo",
+              "illustration",
+              "other"
+            ]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}$"
+          },
+          "month_by": {
+            "type": "string",
+            "enum": [
+              "taken",
+              "created"
+            ]
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "jpg",
+              "png",
+              "gif",
+              "webp",
+              "avif",
+              "bmp",
+              "tiff",
+              "heic",
+              "svg",
+              "ico"
+            ]
+          },
+          "created_from": {
+            "type": "string",
+            "format": "date"
+          },
+          "created_until": {
+            "type": "string",
+            "format": "date"
+          },
+          "taken_from": {
+            "type": "string",
+            "format": "date"
+          },
+          "taken_until": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PhotoSelectionSteps": {
+        "type": "object",
+        "properties": {
+          "base": {
+            "type": "string",
+            "enum": [
+              "none",
+              "all"
+            ]
+          },
+          "steps": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "required": [
+                "op"
+              ],
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "enum": [
+                    "add",
+                    "remove",
+                    "toggle"
+                  ]
+                },
+                "keys": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PhotoKey"
+                  },
+                  "minItems": 1,
+                  "maxItems": 10000
+                },
+                "range": {
+                  "type": "object",
+                  "properties": {
+                    "from": {
+                      "$ref": "#/components/schemas/PhotoKey"
+                    },
+                    "to": {
+                      "$ref": "#/components/schemas/PhotoKey"
+                    }
+                  },
+                  "required": [
+                    "from",
+                    "to"
+                  ]
+                },
+                "months": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-[0-9]{2}$"
+                  },
+                  "minItems": 1
+                }
+              },
+              "additionalProperties": false,
+              "oneOf": [
+                {
+                  "required": [
+                    "keys"
+                  ]
+                },
+                {
+                  "required": [
+                    "range"
+                  ]
+                },
+                {
+                  "required": [
+                    "months"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "base"
+        ],
+        "additionalProperties": false
+      },
+      "PhotoTrashResult": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "$ref": "#/components/schemas/PhotoKey"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "completed",
+              "pending",
+              "conflict",
+              "failed"
+            ]
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "status"
+        ]
+      },
+      "PhotoTrashResults": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PhotoTrashResult"
+            }
+          }
+        },
+        "required": [
+          "results"
+        ]
+      },
+      "PhotoUpdateRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2000
+          },
+          "tags": {
+            "type": "array",
+            "maxItems": 32,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "PublicShare": {
+        "type": "object",
+        "required": [
+          "title",
+          "author",
+          "photo_count",
+          "data",
+          "meta"
+        ],
+        "properties": {
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "author": {
+            "type": "string"
+          },
+          "photo_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PublicSharePhoto"
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/CursorMeta"
+          }
+        }
+      },
+      "PublicSharePhoto": {
+        "type": "object",
+        "required": [
+          "key",
+          "revision",
+          "name",
+          "ext",
+          "size",
+          "width",
+          "height",
+          "color",
+          "is_animated",
+          "is_ai_generated",
+          "created_at",
+          "taken_at",
+          "thumbnail",
+          "links_expires_at"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "name": {
+            "type": "string"
+          },
+          "ext": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer"
+          },
+          "width": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "height": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "color": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "is_animated": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "is_ai_generated": {
+            "type": "boolean"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "taken_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "thumbnail": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "links_expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "PublicSharePhotoDetail": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PublicSharePhoto"
+          },
+          {
+            "type": "object",
+            "required": [
+              "display_url",
+              "mime",
+              "taken_at_offset",
+              "exif",
+              "links"
+            ],
+            "properties": {
+              "display_url": {
+                "type": "string"
+              },
+              "mime": {
+                "type": "string"
+              },
+              "taken_at_offset": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "exif": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "make": {},
+                  "model": {},
+                  "lens": {},
+                  "aperture": {},
+                  "shutter": {},
+                  "iso": {}
+                }
+              },
+              "links": {
+                "type": "object",
+                "required": [
+                  "url",
+                  "thumbnail",
+                  "preview"
+                ],
+                "properties": {
+                  "url": {
+                    "type": "string"
+                  },
+                  "thumbnail": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "preview": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "SessionTwoFactorPending": {
+        "type": "object",
+        "required": [
+          "two_factor",
+          "expires_at"
+        ],
+        "properties": {
+          "two_factor": {
+            "type": "boolean",
+            "const": true
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "SessionUser": {
+        "type": "object",
+        "required": [
+          "id",
+          "username",
+          "email",
+          "email_verified_at",
+          "phone",
+          "phone_verified_at",
+          "name",
+          "admin_role_id",
+          "status",
+          "used_bytes",
+          "used_images",
+          "last_login_at",
+          "last_login_ip",
+          "two_factor_enabled",
+          "invite_code",
+          "deletion_requested_at",
+          "created_at",
+          "updated_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "username": {
+            "type": "string"
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "email_verified_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "phone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "phone_verified_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "name": {
+            "type": "string"
+          },
+          "admin_role_id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "banned"
+            ]
+          },
+          "used_bytes": {
+            "type": "integer"
+          },
+          "used_images": {
+            "type": "integer"
+          },
+          "last_login_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "last_login_ip": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "two_factor_enabled": {
+            "type": "boolean"
+          },
+          "invite_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "deletion_requested_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "ShareDetail": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ShareSummary"
+          },
+          {
+            "type": "object",
+            "required": [
+              "keys",
+              "access_code"
+            ],
+            "properties": {
+              "keys": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "access_code": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "ShareList": {
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ShareSummary"
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/CursorMeta"
+          }
+        }
+      },
+      "ShareLocked": {
+        "type": "object",
+        "required": [
+          "message",
+          "errors",
+          "title",
+          "requires_access_code"
+        ],
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "errors": {
+            "type": "object"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "requires_access_code": {
+            "const": true
+          }
+        }
+      },
+      "ShareSummary": {
+        "type": "object",
+        "required": [
+          "slug",
+          "url",
+          "title",
+          "album",
+          "has_access_code",
+          "expires_at",
+          "view_count",
+          "disabled_at",
+          "disabled_reason",
+          "created_at",
+          "updated_at"
+        ],
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "album": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "has_access_code": {
+            "type": "boolean"
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "view_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "disabled_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "disabled_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "SignupAgreement": {
+        "type": "object",
+        "required": [
+          "type",
+          "version",
+          "url"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "terms",
+              "privacy"
+            ]
+          },
+          "version": {
+            "type": "string"
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "UploadLinks": {
+        "type": "object",
+        "required": [
+          "url",
+          "thumbnail",
+          "markdown",
+          "markdown_with_link",
+          "html",
+          "bbcode"
+        ],
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "thumbnail": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "markdown": {
+            "type": "string"
+          },
+          "markdown_with_link": {
+            "type": "string"
+          },
+          "html": {
+            "type": "string"
+          },
+          "bbcode": {
+            "type": "string"
+          }
+        }
+      },
+      "UploadProgress": {
+        "type": "object",
+        "required": [
+          "state",
+          "received",
+          "size"
+        ],
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "open"
+            ]
+          },
+          "received": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "UploadedPhoto": {
+        "type": "object",
+        "required": [
+          "key",
+          "revision",
+          "name",
+          "mime",
+          "size",
+          "width",
+          "height",
+          "created_at",
+          "links",
+          "links_expires_at",
+          "reused",
+          "similar_key",
+          "has_gps"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "mime": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer"
+          },
+          "width": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "height": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "links": {
+            "$ref": "#/components/schemas/UploadLinks"
+          },
+          "links_expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "reused": {
+            "type": "boolean"
+          },
+          "similar_key": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "has_gps": {
+            "type": "boolean"
+          }
+        }
+      },
+      "VerificationCodeChannel": {
+        "type": "string",
+        "enum": [
+          "email",
+          "sms"
+        ]
+      }
+    },
+    "parameters": {
+      "ExportFormat": {
+        "name": "format",
+        "in": "query",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "xlsx",
+            "csv"
+          ]
+        }
+      },
+      "GalleryCursor": {
+        "name": "cursor",
+        "in": "query",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "GalleryFilterAlbum": {
+        "name": "filter[album]",
+        "in": "query",
+        "schema": {
+          "$ref": "#/components/schemas/PhotoKey"
+        }
+      },
+      "GalleryFilterCategory": {
+        "name": "filter[category]",
+        "in": "query",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "screenshot",
+            "document",
+            "photo",
+            "illustration",
+            "other"
+          ]
+        }
+      },
+      "GalleryFilterCreatedFrom": {
+        "name": "filter[created_from]",
+        "in": "query",
+        "schema": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "GalleryFilterCreatedUntil": {
+        "name": "filter[created_until]",
+        "in": "query",
+        "schema": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "GalleryFilterFormat": {
+        "name": "filter[format]",
+        "in": "query",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "jpg",
+            "png",
+            "gif",
+            "webp",
+            "avif",
+            "bmp",
+            "tiff",
+            "heic",
+            "svg",
+            "ico"
+          ]
+        }
+      },
+      "GalleryFilterMonth": {
+        "name": "filter[month]",
+        "in": "query",
+        "schema": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}$"
+        }
+      },
+      "GalleryFilterMonthBy": {
+        "name": "filter[month_by]",
+        "in": "query",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "taken",
+            "created"
+          ]
+        }
+      },
+      "GalleryFilterTag": {
+        "name": "filter[tag]",
+        "in": "query",
+        "schema": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "GalleryFilterTakenFrom": {
+        "name": "filter[taken_from]",
+        "in": "query",
+        "schema": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "GalleryFilterTakenUntil": {
+        "name": "filter[taken_until]",
+        "in": "query",
+        "schema": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "GalleryInclude": {
+        "name": "include",
+        "in": "query",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "albums"
+          ]
+        }
+      },
+      "GalleryPerPage": {
+        "name": "per_page",
+        "in": "query",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500,
+          "default": 500
+        }
+      },
+      "GalleryQuery": {
+        "name": "q",
+        "in": "query",
+        "schema": {
+          "type": "string",
+          "maxLength": 200
+        }
+      },
+      "GallerySort": {
+        "name": "sort",
+        "in": "query",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "-created_at",
+            "-taken_at",
+            "position",
+            "created_at",
+            "name",
+            "-name",
+            "size",
+            "-size"
+          ],
+          "default": "-created_at"
+        }
+      },
+      "GalleryTimezone": {
+        "name": "timezone",
+        "in": "query",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "ShareCursor": {
+        "name": "cursor",
+        "in": "query",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "TusResumable": {
+        "name": "Tus-Resumable",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "1.0.0"
+          ]
+        }
+      }
+    }
+  }
+}

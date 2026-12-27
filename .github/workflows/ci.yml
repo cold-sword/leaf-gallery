@@ -1,0 +1,31 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "37 20 * * *" # 北京时间 04:37，在图床 03:00 自动更新之后
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: 对比线上接口
+        if: github.event_name != 'push' && github.event_name != 'pull_request'
+        run: |
+          npm run api:sync
+          if ! git diff --exit-code api src/api/schema.d.ts; then
+            echo "::warning::V3 接口有变化，见上方差异。下一步会检查现有代码是否仍然兼容"
+          fi
+      - run: npm run build
