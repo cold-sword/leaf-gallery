@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { ClipboardPaste, CloudUpload, Compass, FolderHeart, Images, Link, LogIn, Plus, Search, Share2, ShieldCheck } from '@lucide/vue'
+import SiteStats from '@/components/SiteStats.vue'
 import LeafField from '@/leaf/LeafField.vue'
 import LeafMark from '@/leaf/LeafMark.vue'
 import LeafTitle from '@/leaf/LeafTitle.vue'
@@ -26,7 +27,7 @@ const FEATURES = [
 ]
 const FAQ = [
   { q: '不登录能上传吗？', a: () => has('guest_upload') ? '可以。每张图片要做一次人机验证，上传后会给你一个删除链接，请保存好。登录后可以批量上传和管理图片。' : '暂时不行，请先登录。' },
-  { q: '单张图片最大多少？', a: () => `单个文件最大 ${bytes(uploadMax.value)}，不同账号的上限可能更低。` },
+  { q: '单张图片最大多少？', a: () => `单个文件最大 ${bytes(uploadMax.value, 1024)}，不同账号的上限可能更低。` },
   { q: '支持哪些格式？', a: () => 'JPG、PNG、GIF、WebP、AVIF、SVG 和 iPhone 的 HEIC 等常见格式都可以。' },
   { q: '怎么用程序上传？', a: () => '在主站的设置里创建 API Token，按接口文档调用上传接口即可。' },
 ]
@@ -62,7 +63,7 @@ const FAQ = [
                         @click="canUpload ? pickFiles() : $router.push('/login')">
                   <span class="flex size-16 animate-float items-center justify-center rounded-2xl bg-leaf-700 text-white shadow-[0_12px_30px_-10px_rgba(16,120,66,.9)] dark:bg-leaf-400 dark:text-leaf-950"><CloudUpload class="size-8" /></span>
                   <span><span class="block text-base font-semibold">{{ canUpload ? '拖到这里，或点击选择' : '登录后上传图片' }}</span>
-                    <span class="mt-1.5 block text-sm text-mute dark:text-mute-dark">也可以直接粘贴截图，单张最大 {{ bytes(uploadMax) }}</span></span>
+                    <span class="mt-1.5 block text-sm text-mute dark:text-mute-dark">也可以直接粘贴截图，单张最大 {{ bytes(uploadMax, 1024) }}</span></span>
                 </button>
               </div>
             </div>
@@ -71,15 +72,19 @@ const FAQ = [
           <!-- 过场主角：从标题前脱离的叶子 -->
           <div v-if="on" class="pointer-events-none absolute top-0 left-0 z-[3]" :style="leafStyle" aria-hidden="true"><LeafMark class="size-full!" /></div>
           <div v-if="on" class="pointer-events-none absolute inset-0 z-[2] flex items-center justify-center px-6 text-center" :style="statementStyle" :aria-hidden="statementIn < 0.5">
-            <div class="max-w-4xl">
+            <div class="w-full max-w-4xl">
               <span ref="slot" class="mx-auto mb-8 block size-16 md:size-20" aria-hidden="true" />
               <p class="text-4xl leading-tight font-extrabold tracking-tight text-balance text-leaf-800 md:text-6xl dark:text-leaf-200">让每张图片<br class="sm:hidden">都有落脚的地方</p>
               <p class="mt-5 text-base text-mute md:text-lg dark:text-mute-dark">写作时随手一贴，几年后也能找回来。</p>
+              <SiteStats class="mt-12 md:mt-16" :active="statementIn > 0.5" />
             </div>
           </div>
           <span v-if="on" class="pointer-events-none absolute bottom-6 left-1/2 h-10 w-px overflow-hidden bg-ink/10 dark:bg-white/15" :style="{ opacity: String(1 - fade) }" aria-hidden="true"><span class="absolute inset-x-0 top-0 h-1/2 animate-[leaf-scroll-line_1.8s_ease-in-out_infinite] bg-leaf-500" /></span>
         </section>
       </div>
+
+      <!-- 减少动态效果时没有第二屏，数据放在首屏之后 -->
+      <SiteStats v-if="!on" class="px-6 pt-16" active />
 
       <section id="features" class="mx-auto max-w-6xl px-6 py-24" data-leaf="fall">
         <h2 class="text-center text-3xl font-bold tracking-tight md:text-left">上传之后，还能做这些</h2>

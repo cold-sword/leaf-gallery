@@ -51,7 +51,7 @@ export function addFiles(files: Iterable<File>) {
       id: ++seq, file, preview: URL.createObjectURL(file), status: needCaptcha ? 'captcha' : 'queued', progress: 0, error: '',
       album: user.value ? targetAlbum.value : null, result: null, xhr: null,
     })
-    if (file.size > uploadMax.value) fail(item, `文件超过 ${bytes(uploadMax.value)} 的上限`)
+    if (file.size > uploadMax.value) fail(item, `文件超过 ${bytes(uploadMax.value, 1024)} 的上限`)
     uploads.value.unshift(item)
   }
   drawerOpen.value = true

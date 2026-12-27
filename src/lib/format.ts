@@ -1,11 +1,12 @@
 import { toast } from './toast'
 
-export function bytes(n: number): string {
-  if (n < 1024) return `${n} B`
+/** 与主站一致按 1000 进位；上传上限按 1024 配置，显示时传 1024 */
+export function bytes(n: number, base = 1000): string {
+  if (n < base) return `${Math.round(n)} B`
   const u = ['KB', 'MB', 'GB', 'TB']
   let i = -1
-  do { n /= 1024; i++ } while (n >= 1024 && i < u.length - 1)
-  return `${n >= 100 ? n.toFixed(0) : n.toFixed(1)} ${u[i]}`
+  do { n /= base; i++ } while (n >= base && i < u.length - 1)
+  return `${n.toFixed(1).replace(/\.0$/, '')} ${u[i]}`
 }
 const dt = new Intl.DateTimeFormat('zh-CN', { dateStyle: 'medium', timeStyle: 'short' })
 export const dateTime = (s: string | null | undefined) => (s ? dt.format(new Date(s)) : '')

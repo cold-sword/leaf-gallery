@@ -1094,6 +1094,39 @@
         }
       }
     },
+    "/public/page-layouts/{key}": {
+      "get": {
+        "operationId": "site.public_page_layouts.show",
+        "security": [
+          {}
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderedPageLayout"
+                }
+              }
+            },
+            "description": ""
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
     "/public/shares/{slug}": {
       "get": {
         "operationId": "library.public_shares.show",
@@ -5649,6 +5682,77 @@
             }
           }
         ]
+      },
+      "RenderedPageLayout": {
+        "type": "object",
+        "required": [
+          "version",
+          "background",
+          "sections"
+        ],
+        "properties": {
+          "version": {
+            "type": "integer"
+          },
+          "background": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "sections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "type",
+                "settings",
+                "style",
+                "blocks",
+                "data"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "settings": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "style": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "blocks": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "type",
+                      "settings"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "settings": {
+                        "type": "object",
+                        "additionalProperties": true
+                      }
+                    }
+                  }
+                },
+                "data": {}
+              }
+            }
+          }
+        }
       },
       "SessionTwoFactorPending": {
         "type": "object",

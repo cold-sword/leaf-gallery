@@ -212,6 +212,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/public/page-layouts/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["site.public_page_layouts.show"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/public/shares/{slug}": {
         parameters: {
             query?: never;
@@ -1049,6 +1065,30 @@ export interface components {
                 preview: string | null;
             };
         };
+        RenderedPageLayout: {
+            version: number;
+            background: {
+                [key: string]: unknown;
+            };
+            sections: {
+                id: string;
+                type: string;
+                settings: {
+                    [key: string]: unknown;
+                };
+                style: {
+                    [key: string]: unknown;
+                };
+                blocks: {
+                    id: string;
+                    type: string;
+                    settings: {
+                        [key: string]: unknown;
+                    };
+                }[];
+                data: unknown;
+            }[];
+        };
         SessionTwoFactorPending: {
             /** @constant */
             two_factor: true;
@@ -1792,6 +1832,28 @@ export interface operations {
             401: components["responses"]["Unauthorized"];
             404: components["responses"]["NotFound"];
             422: components["responses"]["ValidationFailed"];
+        };
+    };
+    "site.public_page_layouts.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RenderedPageLayout"];
+                };
+            };
+            404: components["responses"]["NotFound"];
         };
     };
     "library.public_shares.show": {
