@@ -3,8 +3,8 @@ import { originOf, type Env } from '../_proxy'
 /** 聊天软件和搜索引擎抓取分享链接时补上标题和预览图；普通访客直接得到页面，不多计一次访问 */
 const BOTS = /bot|crawler|spider|facebookexternalhit|whatsapp|telegram|discord|slack|twitter|preview|embed|skype/i
 
-export const onRequestGet: PagesFunction<Env, 'slug'> = async ({ request, env, params, next }) => {
-  const page = await next()
+export const onRequestGet: PagesFunction<Env, 'slug'> = async ({ request, env, params }) => {
+  const page = await env.ASSETS.fetch(new URL('/', request.url))
   if (!BOTS.test(request.headers.get('user-agent') || '')) return page
   const res = await fetch(`${originOf(env)}/api/v3/public/shares/${encodeURIComponent(String(params.slug))}?per_page=1`, {
     headers: { accept: 'application/json' },

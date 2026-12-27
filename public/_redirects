@@ -1,0 +1,9 @@
+# 新增页面时要同步加到这里。没列出的地址返回 404.html（内容同首页），避免缺失的脚本被当成网页长期缓存
+/photos / 200
+/albums / 200
+/shares / 200
+/explore / 200
+/login / 200
+/register / 200
+/forgot / 200
+/albums/* / 200

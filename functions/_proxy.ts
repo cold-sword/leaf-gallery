@@ -1,4 +1,6 @@
 export interface Env {
+  /** Pages 自带的静态文件 */
+  ASSETS: Fetcher
   /** V3 站点地址，默认 https://img.css.sd */
   LSKY_ORIGIN?: string
   /** 与源站 OpenResty 约定的密钥，配置后源站才会采信访客真实 IP */
