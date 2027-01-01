@@ -14,6 +14,10 @@ export type ExplorePhoto = Ok<'/public/explore'>['data'][number]
 export type ExploreDetail = Ok<'/public/explore/photos/{key}'>
 export type SharedPhoto = Ok<'/public/shares/{slug}'>['data'][number]
 export type SharedDetail = Ok<'/public/shares/{slug}/photos/{key}'>
+export type AiSuggestion = Ok<'/ai-tasks'>['data'][number]
+export type Conversation = Ok<'/ai/conversations/{key}'>
+export type ChatMessage = Conversation['messages'][number]
+export type ChatPlan = NonNullable<ChatMessage['plan']>
 export type Uploaded = paths['/photos']['post']['responses'][201]['content']['application/json']
 export type PhotoSort = NonNullable<NonNullable<paths['/photos']['get']['parameters']['query']>['sort']>
 

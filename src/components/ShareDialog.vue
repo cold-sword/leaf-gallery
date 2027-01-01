@@ -7,6 +7,7 @@ import { queryClient } from '@/lib/query'
 import { toast } from '@/lib/toast'
 import Field from '@/ui/Field.vue'
 import Modal from '@/ui/Modal.vue'
+import { t } from '@/lib/i18n'
 
 const props = defineProps<{ keys?: string[]; album?: { key: string; name: string } }>()
 const open = defineModel<boolean>('open', { required: true })
@@ -48,26 +49,26 @@ async function submit() {
     busy.value = false
   }
 }
-const text = () => result.value!.code ? `${result.value!.url}\n访问码：${result.value!.code}` : result.value!.url
+const text = () => result.value!.code ? t('{url}\n访问码：{code}', { url: result.value!.url, code: result.value!.code }) : result.value!.url
 </script>
 
 <template>
-  <Modal v-model:open="open" :title="result ? '分享已创建' : album ? `分享相册“${album.name}”` : `分享 ${keys?.length} 张图片`">
+  <Modal v-model:open="open" :title="result ? t('分享已创建') : album ? t('分享相册“{name}”', { name: album.name }) : t('分享 {n} 张图片', { n: keys?.length ?? 0 })">
     <div v-if="result" class="space-y-4">
       <div class="rounded-xl border bg-white/60 px-3.5 py-3 text-sm break-all dark:bg-white/[.04]">
         {{ result.url }}
-        <div v-if="result.code" class="mt-1 text-mute dark:text-mute-dark">访问码：<span class="font-mono font-semibold text-ink dark:text-ink-dark">{{ result.code }}</span></div>
+        <div v-if="result.code" class="mt-1 text-mute dark:text-mute-dark">{{ t('访问码：') }}<span class="font-mono font-semibold text-ink dark:text-ink-dark">{{ result.code }}</span></div>
       </div>
-      <button type="button" class="leaf-btn leaf-btn-primary w-full" @click="copy(text(), '已复制分享链接')"><Copy class="size-4" />复制{{ result.code ? '链接和访问码' : '链接' }}</button>
+      <button type="button" class="leaf-btn leaf-btn-primary w-full" @click="copy(text(), t('已复制分享链接'))"><Copy class="size-4" />{{ result.code ? t('复制链接和访问码') : t('复制链接') }}</button>
     </div>
     <form v-else class="space-y-4" @submit.prevent="submit">
-      <Field v-slot="{ id }" label="标题（可不填）" :error="error?.field('title')"><input :id="id" v-model="title" class="leaf-input" maxlength="255"></Field>
-      <Field v-slot="{ id }" label="访问码（可不填）" hint="4 到 32 位字母或数字，留空则任何人都能看" :error="error?.field('access_code')"><input :id="id" v-model="code" class="leaf-input font-mono" pattern="[A-Za-z0-9]{4,32}" autocomplete="off"></Field>
-      <Field v-slot="{ id }" label="有效期" :error="error?.field('expires_at')">
-        <select :id="id" v-model.number="days" class="leaf-input"><option :value="0">长期有效</option><option :value="1">1 天</option><option :value="7">7 天</option><option :value="30">30 天</option></select>
+      <Field v-slot="{ id }" :label="t('标题（可不填）')" :error="error?.field('title')"><input :id="id" v-model="title" class="leaf-input" maxlength="255"></Field>
+      <Field v-slot="{ id }" :label="t('访问码（可不填）')" :hint="t('4 到 32 位字母或数字，留空则任何人都能看')" :error="error?.field('access_code')"><input :id="id" v-model="code" class="leaf-input font-mono" pattern="[A-Za-z0-9]{4,32}" autocomplete="off"></Field>
+      <Field v-slot="{ id }" :label="t('有效期')" :error="error?.field('expires_at')">
+        <select :id="id" v-model.number="days" class="leaf-input"><option :value="0">{{ t('长期有效') }}</option><option :value="1">{{ t('1 天') }}</option><option :value="7">{{ t('7 天') }}</option><option :value="30">{{ t('30 天') }}</option></select>
       </Field>
       <p v-if="error && !error.field('title') && !error.field('access_code') && !error.field('expires_at')" class="text-sm text-red-600 dark:text-red-400">{{ error.message }}</p>
-      <button class="leaf-btn leaf-btn-primary w-full" :disabled="busy">{{ busy ? '正在创建' : '创建分享' }}</button>
+      <button class="leaf-btn leaf-btn-primary w-full" :disabled="busy">{{ busy ? t('正在创建') : t('创建分享') }}</button>
     </form>
   </Modal>
 </template>

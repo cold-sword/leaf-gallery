@@ -7,7 +7,7 @@ const icons = { ok: CircleCheck, error: CircleAlert, info: Info }
 
 <template>
   <Teleport to="body">
-    <div class="pointer-events-none fixed inset-x-0 bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-[90] flex flex-col items-center gap-2 px-4" role="status" aria-live="polite">
+    <div class="pointer-events-none fixed inset-x-0 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-[90] flex flex-col items-center gap-2 px-4" role="status" aria-live="polite">
       <TransitionGroup name="toast">
         <button v-for="t in toasts" :key="t.id" type="button" class="leaf-pop pointer-events-auto flex max-w-md items-center gap-2.5 px-4 py-2.5 text-left text-sm" @click="dismiss(t.id)">
           <component :is="icons[t.kind]" class="size-4.5 shrink-0" :class="t.kind === 'error' ? 'text-red-600 dark:text-red-400' : 'text-leaf-600 dark:text-leaf-400'" />

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { DialogClose, DialogContent, DialogDescription, DialogOverlay, DialogPortal, DialogRoot, DialogTitle } from 'reka-ui'
 import { X } from '@lucide/vue'
+import { t } from '@/lib/i18n'
 
 defineProps<{ title: string; description?: string }>()
 const open = defineModel<boolean>('open', { required: true })
@@ -19,7 +20,7 @@ const open = defineModel<boolean>('open', { required: true })
             <DialogTitle class="text-lg font-semibold">{{ title }}</DialogTitle>
             <DialogDescription v-if="description" class="mt-1 text-sm text-mute dark:text-mute-dark">{{ description }}</DialogDescription>
           </div>
-          <DialogClose class="icon-btn -mt-1 -mr-2" aria-label="关闭"><X class="size-4.5" /></DialogClose>
+          <DialogClose class="icon-btn -mt-1 -mr-2" :aria-label="t('关闭')"><X class="size-4.5" /></DialogClose>
         </div>
         <slot />
       </DialogContent>

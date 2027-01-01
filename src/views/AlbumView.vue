@@ -13,6 +13,7 @@ import { queryClient } from '@/lib/query'
 import { toast } from '@/lib/toast'
 import { targetAlbum } from '@/lib/uploader'
 import Empty from '@/ui/Empty.vue'
+import { t } from '@/lib/i18n'
 
 const props = defineProps<{ albumKey: string }>()
 const router = useRouter()
@@ -28,12 +29,12 @@ watchEffect(() => { targetAlbum.value = album.value && !album.value.is_smart ? a
 onBeforeUnmount(() => { targetAlbum.value = null })
 
 async function del() {
-  if (!await confirm({ title: `删除相册“${album.value!.name}”？`, text: '图片会保留，这个相册的分享链接会失效。', ok: '删除相册', danger: true })) return
+  if (!await confirm({ title: t('删除相册“{name}”？', { name: album.value!.name }), text: t('图片会保留，这个相册的分享链接会失效。'), ok: t('删除相册'), danger: true })) return
   try {
     await call(api.DELETE('/albums/{key}', { params: { path: { key: props.albumKey } } }))
     await router.push('/albums')
     void queryClient.invalidateQueries({ queryKey: ['albums'], exact: true })
-    toast.ok('相册已删除')
+    toast.ok(t('相册已删除'))
   } catch (e) {
     toast.error(e)
   }
@@ -43,14 +44,14 @@ async function del() {
 <template>
   <Page v-if="album" :title="album.name" :text="album.description">
     <template #actions>
-      <button type="button" class="leaf-btn leaf-btn-ghost leaf-btn-sm fx-glass" @click="sharing = true"><Share2 class="size-4" />分享</button>
-      <button type="button" class="leaf-btn leaf-btn-ghost leaf-btn-sm fx-glass" @click="editing = true"><Pencil class="size-4" />修改</button>
-      <button type="button" class="leaf-btn leaf-btn-ghost leaf-btn-sm fx-glass" @click="del"><Trash2 class="size-4" />删除</button>
+      <button type="button" class="leaf-btn leaf-btn-ghost leaf-btn-sm fx-glass" @click="sharing = true"><Share2 class="size-4" />{{ t('分享') }}</button>
+      <button type="button" class="leaf-btn leaf-btn-ghost leaf-btn-sm fx-glass" @click="editing = true"><Pencil class="size-4" />{{ t('修改') }}</button>
+      <button type="button" class="leaf-btn leaf-btn-ghost leaf-btn-sm fx-glass" @click="del"><Trash2 class="size-4" />{{ t('删除') }}</button>
     </template>
     <Gallery :key="album.key" :album="album" />
     <AlbumDialog v-model:open="editing" :album="album" />
     <ShareDialog v-model:open="sharing" :album="album" />
   </Page>
-  <main v-else-if="error" class="pt-28"><Empty title="找不到这个相册" :text="error.message"><RouterLink to="/albums" class="leaf-btn leaf-btn-primary">返回相册</RouterLink></Empty></main>
+  <main v-else-if="error" class="pt-28"><Empty :title="t('找不到这个相册')" :text="error.message"><RouterLink to="/albums" class="leaf-btn leaf-btn-primary">{{ t('返回相册') }}</RouterLink></Empty></main>
   <main v-else class="min-h-[80vh]" />
 </template>

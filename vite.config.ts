@@ -28,13 +28,28 @@ function siteMeta(env: Record<string, string>): Plugin {
   }
 }
 
+/** 界面代码要等语言确定后才执行，但可以提前下载 */
+function preloadApp(): Plugin {
+  return {
+    name: 'preload-app',
+    transformIndexHtml: {
+      order: 'post',
+      handler(_, { bundle }) {
+        const app = Object.values(bundle ?? {}).find((c) => c.type === 'chunk' && c.facadeModuleId?.endsWith('/src/app.ts'))
+        if (app?.type !== 'chunk') return
+        return [app.fileName, ...app.imports].map((f) => ({ tag: 'link', attrs: { rel: 'modulepreload', crossorigin: true, href: `/${f}` }, injectTo: 'head' as const }))
+      },
+    },
+  }
+}
+
 export default defineConfig(({ mode, command }) => {
   const env = loadEnv(mode, process.cwd(), ['LSKY_', 'SITE_'])
   if (env.LSKY_ORIGIN) env.LSKY_ORIGIN = env.LSKY_ORIGIN.trim().replace(/\/+$/, '')
   else if (command === 'serve') throw new Error('请先设置 LSKY_ORIGIN：复制 .env.example 为 .env，填上图床地址')
   else console.warn('没有设置 LSKY_ORIGIN：部署后接口无法使用，请在部署平台的环境变量里填写图床地址')
   return {
-    plugins: [siteMeta(env), vue(), tailwindcss()],
+    plugins: [siteMeta(env), preloadApp(), vue(), tailwindcss()],
     resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
     server: {
       proxy: {

@@ -4,6 +4,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useWindowVirtualizer } from '@tanstack/vue-virtual'
 import { Check, ImageOff } from '@lucide/vue'
 import type { GridPhoto } from '@/api/types'
+import { t } from '@/lib/i18n'
 
 const props = defineProps<{ photos: T[]; hasMore?: boolean; selectable?: boolean }>()
 const selected = defineModel<Set<string>>('selected', { default: () => new Set() })
@@ -102,7 +103,7 @@ function onClick(e: MouseEvent, index: number) {
         <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-black/60 to-transparent px-3 pt-8 pb-2 text-xs text-white opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100">
           <slot name="caption" :photo="c.photo"><span class="block truncate">{{ c.photo.name }}</span></slot>
         </div>
-        <button v-if="selectable" type="button" role="checkbox" :aria-checked="selected.has(c.photo.key)" :aria-label="`选择 ${c.photo.name}`"
+        <button v-if="selectable" type="button" role="checkbox" :aria-checked="selected.has(c.photo.key)" :aria-label="t('选择 {name}', { name: c.photo.name })"
                 class="absolute top-0 left-0 p-2 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100"
                 :class="selected.has(c.photo.key) || selected.size ? 'opacity-100' : 'opacity-0'" @click="toggle(c.index, $event.shiftKey)">
           <span class="flex size-5.5 items-center justify-center rounded-full border-2 border-white shadow" :class="selected.has(c.photo.key) ? 'bg-leaf-600 text-white' : 'bg-black/25'"><Check v-if="selected.has(c.photo.key)" class="size-3.5" /></span>

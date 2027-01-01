@@ -1,22 +1,15 @@
-import { createApp } from 'vue'
-import { VueQueryPlugin } from '@tanstack/vue-query'
-import App from './App.vue'
-import { setupGlass } from './lib/glass'
-import { queryClient } from './lib/query'
-import { refreshSession } from './lib/session'
-import { errorText, toast } from './lib/toast'
-import { router } from './router'
+import { setupLocale } from './lib/i18n'
+import { refreshSession, site, user } from './lib/session'
 import './styles/main.css'
 
-// 路由守卫要用登录状态，先读引导数据；失败也照常显示页面
+// 语言和路由守卫都要用引导数据，先读取；失败也照常显示页面
 let failure: unknown = null
 try {
   await refreshSession()
 } catch (e) {
   failure = e
 }
-createApp(App).use(VueQueryPlugin, { queryClient }).use(router).mount('#app')
-setupGlass()
-await router.isReady()
-window.__leafBootDone?.()
-if (failure) toast.error(`站点信息读取失败：${errorText(failure)}`)
+await setupLocale(user.value?.preferences.appearance.locale, site.value?.default_locale)
+// 界面代码里有大量在加载时就翻译好的常量，必须等语言确定后再引入
+const { start } = await import('./app')
+await start(failure)

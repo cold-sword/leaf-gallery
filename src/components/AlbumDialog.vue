@@ -7,6 +7,7 @@ import { queryClient } from '@/lib/query'
 import { toast } from '@/lib/toast'
 import Field from '@/ui/Field.vue'
 import Modal from '@/ui/Modal.vue'
+import { t } from '@/lib/i18n'
 
 const props = defineProps<{ album?: Album | null }>()
 const open = defineModel<boolean>('open', { required: true })
@@ -44,11 +45,11 @@ async function submit() {
 </script>
 
 <template>
-  <Modal v-model:open="open" :title="album ? '修改相册' : '新建相册'">
+  <Modal v-model:open="open" :title="album ? t('修改相册') : t('新建相册')">
     <form class="space-y-4" @submit.prevent="submit">
-      <Field v-slot="{ id }" label="名称" :error="error?.field('name')"><input :id="id" v-model="name" class="leaf-input" required></Field>
-      <Field v-slot="{ id }" label="描述（可不填）" :error="error?.field('description')"><textarea :id="id" v-model="description" class="leaf-input" rows="3" /></Field>
-      <button class="leaf-btn leaf-btn-primary w-full" :disabled="busy || !name.trim()">{{ album ? '保存' : '新建' }}</button>
+      <Field v-slot="{ id }" :label="t('名称')" :error="error?.field('name')"><input :id="id" v-model="name" class="leaf-input" required></Field>
+      <Field v-slot="{ id }" :label="t('描述（可不填）')" :error="error?.field('description')"><textarea :id="id" v-model="description" class="leaf-input" rows="3" /></Field>
+      <button class="leaf-btn leaf-btn-primary w-full" :disabled="busy || !name.trim()">{{ album ? t('保存') : t('新建') }}</button>
     </form>
   </Modal>
 </template>

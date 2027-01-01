@@ -9,6 +9,7 @@ import { user } from './lib/session'
 import { addFiles } from './lib/uploader'
 import ConfirmHost from './ui/ConfirmHost.vue'
 import ToastHost from './ui/ToastHost.vue'
+import { t } from '@/lib/i18n'
 
 const route = useRoute()
 const router = useRouter()
@@ -61,6 +62,6 @@ onBeforeUnmount(() => {
   <ConfirmHost />
   <ToastHost />
   <div v-if="dragging" class="pointer-events-none fixed inset-3 z-[80] flex flex-col items-center justify-center gap-4 rounded-3xl border-2 border-dashed border-leaf-500 bg-leaf-50/85 text-lg font-semibold text-leaf-800 backdrop-blur-md dark:bg-leaf-950/85 dark:text-leaf-200">
-    <CloudUpload class="size-12 animate-float" />松开即可上传
+    <CloudUpload class="size-12 animate-float" />{{ t('松开即可上传') }}
   </div>
 </template>

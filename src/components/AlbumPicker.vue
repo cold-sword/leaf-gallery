@@ -5,6 +5,7 @@ import { FolderHeart, Plus } from '@lucide/vue'
 import { api, call } from '@/api/client'
 import Modal from '@/ui/Modal.vue'
 import AlbumDialog from './AlbumDialog.vue'
+import { t } from '@/lib/i18n'
 
 defineProps<{ count: number }>()
 const open = defineModel<boolean>('open', { required: true })
@@ -21,9 +22,9 @@ function pick(key: string) {
 </script>
 
 <template>
-  <Modal v-model:open="open" :title="`把 ${count} 张图片加入相册`">
+  <Modal v-model:open="open" :title="t('把 {n} 张图片加入相册', { n: count })">
     <ul class="-mx-2 max-h-80 overflow-y-auto">
-      <li><button type="button" class="menu-item py-2.5 font-medium text-leaf-700 dark:text-leaf-300" @click="creating = true"><Plus class="size-5" />新建相册</button></li>
+      <li><button type="button" class="menu-item py-2.5 font-medium text-leaf-700 dark:text-leaf-300" @click="creating = true"><Plus class="size-5" />{{ t('新建相册') }}</button></li>
       <li v-for="a in albums" :key="a.key">
         <button type="button" class="menu-item py-2" @click="pick(a.key)">
           <img v-if="a.cover?.thumbnail" :src="a.cover.thumbnail" alt="" class="size-9 rounded-lg object-cover">

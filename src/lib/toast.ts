@@ -1,5 +1,6 @@
 import { ref } from 'vue'
 import { ApiError } from '@/api/client'
+import { t } from './i18n'
 
 export interface Toast { id: number; kind: 'ok' | 'error' | 'info'; text: string }
 export const toasts = ref<Toast[]>([])
@@ -20,9 +21,9 @@ export const toast = {
 export function errorText(e: unknown): string {
   if (typeof e === 'string') return e
   if (e instanceof ApiError) {
-    if (e.status === 429 && e.retryAfter) return `操作太频繁，请 ${e.retryAfter} 秒后再试`
+    if (e.status === 429 && e.retryAfter) return t('操作太频繁，请 {retryAfter} 秒后再试', { retryAfter: e.retryAfter })
     return Object.values(e.errors)[0]?.[0] || e.message
   }
   console.error(e)
-  return '出错了，请重试'
+  return t('出错了，请重试')
 }

@@ -112,7 +112,7 @@
   </div>
   <div class="lb-title" id="leaf-boot-title">%SITE_NAME%</div>
   <div class="lb-bar" aria-hidden="true"></div>
-  <div class="lb-hint">正在加载…</div>
+  <div class="lb-hint" data-en="Loading…">正在加载…</div>
 </div>
 <script>
   (function () {
@@ -194,9 +194,15 @@
     // 兜底：主程序脚本加载失败（如刚部署新版本时 CDN 尚未同步）自动重试一次；
     // 仍失败或 15 秒未就绪时，提示可点击重试，避免加载界面一直停留
     var hint = boot && boot.querySelector('.lb-hint');
+    // 与 src/lib/i18n.ts 的判断顺序一致，此时还不知道账号设置
+    var saved = null;
+    try { saved = localStorage.getItem('locale'); } catch (x) {}
+    var lang = [saved].concat(navigator.languages || []).filter(function (l) { return /^(zh|en)/i.test(l || ''); })[0];
+    var en = /^en/i.test(lang || '');
+    if (en && hint) { html.lang = 'en'; hint.textContent = hint.getAttribute('data-en'); }
     function showRetry() {
       if (!boot || !hint) return;
-      hint.textContent = '加载失败，点击重试';
+      hint.textContent = en ? 'Could not load. Tap to retry' : '加载失败，点击重试';
       hint.style.cursor = 'pointer';
       hint.style.pointerEvents = 'auto';
       hint.style.color = '#10994f';
@@ -206,7 +212,7 @@
     }
     window.addEventListener('error', function (e) {
       var t = e && e.target;
-      if (!boot || !t || t.tagName !== 'SCRIPT' || !/\/assets\//.test(t.src || '')) return;
+      if (!boot || !t || !/^(SCRIPT|LINK)$/.test(t.tagName || '') || !/\/assets\//.test(t.src || t.href || '')) return;
       var key = 'leaf-boot-retry', last = 0;
       try { last = Number(sessionStorage.getItem(key) || 0); } catch (x) {}
       if (Date.now() - last > 30000) {

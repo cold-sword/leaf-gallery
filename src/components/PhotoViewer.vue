@@ -4,6 +4,7 @@ import { computed, ref, watch } from 'vue'
 import { DialogClose, DialogContent, DialogOverlay, DialogPortal, DialogRoot, DialogTitle } from 'reka-ui'
 import { ChevronLeft, ChevronRight, Info, X } from '@lucide/vue'
 import type { GridPhoto } from '@/api/types'
+import { t } from '@/lib/i18n'
 
 const props = defineProps<{ photos: T[]; hasMore?: boolean; src: string | null | undefined; failed?: boolean }>()
 const index = defineModel<number>({ required: true })
@@ -44,12 +45,12 @@ function onTouchEnd(e: TouchEvent) {
         <div class="relative min-h-0 flex-1 overflow-hidden" @touchstart.passive="onTouchStart" @touchend.passive="onTouchEnd">
           <img v-if="photo.thumbnail" :key="`t-${photo.key}`" :src="photo.thumbnail" alt="" aria-hidden="true" class="absolute inset-0 size-full object-contain p-2 blur-sm transition-opacity sm:p-6" :class="loaded === photo.key && 'opacity-0'">
           <img v-if="src" :key="photo.key" :src="src" :alt="photo.name" class="absolute inset-0 size-full object-contain p-2 transition-opacity duration-300 sm:p-6" :class="loaded === photo.key ? 'opacity-100' : 'opacity-0'" @load="loaded = photo.key">
-          <p v-if="failed" class="absolute inset-x-0 bottom-10 text-center text-sm">图片详情读取失败，请关闭后重试</p>
-          <button v-if="index > 0" type="button" class="icon-btn absolute top-1/2 left-2 size-11 -translate-y-1/2 bg-black/40 hover:bg-black/60" aria-label="上一张" @click="go(-1)"><ChevronLeft class="size-6" /></button>
-          <button v-if="index < photos.length - 1" type="button" class="icon-btn absolute top-1/2 right-2 size-11 -translate-y-1/2 bg-black/40 hover:bg-black/60" aria-label="下一张" @click="go(1)"><ChevronRight class="size-6" /></button>
+          <p v-if="failed" class="absolute inset-x-0 bottom-10 text-center text-sm">{{ t('图片详情读取失败，请关闭后重试') }}</p>
+          <button v-if="index > 0" type="button" class="icon-btn absolute top-1/2 left-2 size-11 -translate-y-1/2 bg-black/40 hover:bg-black/60" :aria-label="t('上一张')" @click="go(-1)"><ChevronLeft class="size-6" /></button>
+          <button v-if="index < photos.length - 1" type="button" class="icon-btn absolute top-1/2 right-2 size-11 -translate-y-1/2 bg-black/40 hover:bg-black/60" :aria-label="t('下一张')" @click="go(1)"><ChevronRight class="size-6" /></button>
           <div class="absolute top-[max(.75rem,env(safe-area-inset-top))] right-3 flex gap-2">
-            <button type="button" class="icon-btn size-10 bg-black/40 hover:bg-black/60" :aria-label="panel ? '隐藏信息' : '显示信息'" :aria-pressed="panel" @click="panel = !panel"><Info class="size-5" /></button>
-            <DialogClose class="icon-btn size-10 bg-black/40 hover:bg-black/60" aria-label="关闭"><X class="size-5" /></DialogClose>
+            <button type="button" class="icon-btn size-10 bg-black/40 hover:bg-black/60" :aria-label="panel ? t('隐藏信息') : t('显示信息')" :aria-pressed="panel" @click="panel = !panel"><Info class="size-5" /></button>
+            <DialogClose class="icon-btn size-10 bg-black/40 hover:bg-black/60" :aria-label="t('关闭')"><X class="size-5" /></DialogClose>
           </div>
         </div>
         <aside v-if="panel" class="max-h-[50dvh] shrink-0 overflow-y-auto border-white/10 bg-[#121a16] p-5 max-lg:border-t lg:max-h-none lg:w-88 lg:border-l">

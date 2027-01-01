@@ -2,9 +2,10 @@ import { computed, reactive, ref } from 'vue'
 import { api, call, csrfHeader, toApiError } from '@/api/client'
 import type { Uploaded } from '@/api/types'
 import { queryClient } from './query'
-import { has, uploadMax, user } from './session'
-import { bytes } from './format'
+import { has, uploadLimit, user } from './session'
+import { limitBytes } from './format'
 import { errorText, toast } from './toast'
+import { locale, t } from './i18n'
 
 type Status = 'queued' | 'captcha' | 'uploading' | 'processing' | 'done' | 'error'
 export interface UploadItem {
@@ -42,12 +43,12 @@ let seq = 0
 
 export function addFiles(files: Iterable<File>) {
   if (!canUpload.value) {
-    toast.info('请先登录再上传图片')
+    toast.info(t('请先登录再上传图片'))
     return
   }
   const list = [...files]
   const images = list.filter((f) => f.type.startsWith('image/') || /\.(heic|heif|avif|svg|ico|tiff?|bmp)$/i.test(f.name))
-  if (images.length < list.length) toast.info(`已跳过 ${list.length - images.length} 个不是图片的文件`)
+  if (images.length < list.length) toast.info(t('已跳过 {n} 个不是图片的文件', { n: list.length - images.length }))
   if (!images.length) return
   const needCaptcha = !user.value && has('guest_upload_captcha')
   for (const file of images) {
@@ -55,7 +56,7 @@ export function addFiles(files: Iterable<File>) {
       id: ++seq, file, url: null, preview: URL.createObjectURL(file), status: needCaptcha ? 'captcha' : 'queued', progress: 0, error: '',
       album: user.value ? targetAlbum.value : null, result: null, xhr: null,
     })
-    if (file.size > uploadMax.value) fail(item, `文件超过 ${bytes(uploadMax.value, 1024)} 的上限`)
+    if (file.size > uploadLimit.value) fail(item, t('文件超过 {limit} 的上限', { limit: limitBytes(uploadLimit.value) }))
     uploads.value.unshift(item)
   }
   drawerOpen.value = true
@@ -129,7 +130,7 @@ function send(item: UploadItem, method: string, url: string, body: XMLHttpReques
     const xhr = new XMLHttpRequest()
     item.xhr = xhr
     xhr.open(method, url)
-    for (const [k, v] of Object.entries({ Accept: 'application/json', 'Accept-Language': 'zh-CN', ...csrfHeader(), ...headers })) xhr.setRequestHeader(k, v)
+    for (const [k, v] of Object.entries({ Accept: 'application/json', 'Accept-Language': locale, ...csrfHeader(), ...headers })) xhr.setRequestHeader(k, v)
     xhr.upload.onprogress = (e) => onProgress(e.loaded)
     xhr.onload = () => {
       if (xhr.status >= 200 && xhr.status < 300) return resolve(xhr)
@@ -138,7 +139,7 @@ function send(item: UploadItem, method: string, url: string, body: XMLHttpReques
       reject(toApiError(xhr.status, data, xhr.getResponseHeader('Retry-After')))
     }
     xhr.onerror = () => reject(toApiError(0, null))
-    xhr.onabort = () => reject(toApiError(0, { message: '已取消' }))
+    xhr.onabort = () => reject(toApiError(0, { message: t('已取消') }))
     xhr.send(body)
   })
 }
@@ -201,7 +202,7 @@ async function chunked(item: UploadItem) {
     if ('key' in state) { item.result = state; return }
     await new Promise((r) => setTimeout(r, 1000))
   }
-  throw toApiError(504, { message: '图片处理时间过长，请稍后到“我的图片”查看' })
+  throw toApiError(504, { message: t('图片处理时间过长，请稍后到“我的图片”查看') })
 }
 
 export function retry(item: UploadItem) {

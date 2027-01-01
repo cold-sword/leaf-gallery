@@ -12,8 +12,8 @@ const res = await fetch(`${origin}/api/v3/openapi.json`)
 if (!res.ok) throw new Error(`读取接口文档失败：${res.status}`)
 const doc = await res.json()
 
-// 上传用 XHR（要显示进度），不经过 api.POST，单独列出
-const used = new Set(['post /photos', 'post /public/guest-uploads', 'post /uploads', 'patch /uploads/{id}'])
+// 上传用 XHR（要显示进度）、助手回复用流式读取，都不经过 api.POST，单独列出
+const used = new Set(['post /photos', 'post /public/guest-uploads', 'post /uploads', 'patch /uploads/{id}', 'post /ai/conversations/{key}/messages'])
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
   e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)])
 for (const f of walk('src').filter((f) => /\.(ts|vue)$/.test(f) && !f.endsWith('.d.ts'))) {

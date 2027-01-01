@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc --noEmit -p tsconfig.json && tsc --noEmit -p functions/tsconfig.json && vite build && cp dist/index.html dist/404.html",
+    "build": "node scripts/i18n-check.mjs && vue-tsc --noEmit -p tsconfig.json && tsc --noEmit -p functions/tsconfig.json && vite build && cp dist/index.html dist/404.html",
     "preview": "vite preview",
     "api:sync": "node --env-file-if-exists=.env scripts/api-sync.mjs"
   },

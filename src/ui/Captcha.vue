@@ -5,6 +5,7 @@ import { RefreshCw } from '@lucide/vue'
 import { api, call } from '@/api/client'
 import { errorText } from '@/lib/toast'
 import { isDark } from '@/lib/theme'
+import { t } from '@/lib/i18n'
 
 const token = defineModel<string>({ required: true })
 const emit = defineEmits<{ enter: [] }>()
@@ -80,9 +81,9 @@ defineExpose({ refresh })
 <template>
   <div>
     <div v-if="provider === 'local'" class="flex gap-2">
-      <input v-model="answer" class="leaf-input" placeholder="图形验证码" aria-label="图形验证码" autocomplete="off" autocapitalize="off" @keydown.enter="emit('enter')">
-      <button type="button" class="group relative h-11 w-[132px] shrink-0 overflow-hidden rounded-xl border bg-white" aria-label="换一张验证码" @click="refresh">
-        <img v-if="image" :src="image" alt="图形验证码" class="size-full object-contain">
+      <input v-model="answer" class="leaf-input" :placeholder="t('图形验证码')" :aria-label="t('图形验证码')" autocomplete="off" autocapitalize="off" @keydown.enter="emit('enter')">
+      <button type="button" class="group relative h-11 w-[132px] shrink-0 overflow-hidden rounded-xl border bg-white" :aria-label="t('换一张验证码')" @click="refresh">
+        <img v-if="image" :src="image" :alt="t('图形验证码')" class="size-full object-contain">
         <span class="absolute inset-0 flex items-center justify-center bg-leaf-950/50 text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"><RefreshCw class="size-4" /></span>
       </button>
     </div>

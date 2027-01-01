@@ -1,5 +1,7 @@
 # Leaf Gallery
 
+[English](README.en.md)
+
 兰空图床 Lsky Pro+ **V3** 的独立前端，绿叶主题。用 Vue 3、Vite、Tailwind 4、Reka UI 和 TanStack Query 写成，部署在 Cloudflare Pages，直接使用你自己图床的账号和数据。
 
 演示：<https://lsky.css.sd>
@@ -10,13 +12,14 @@
 - 上传：拖拽、粘贴、大文件分片、从网址上传、游客上传
 - 图片：搜索、排序、按月份筛选、批量操作、替换图片、查找相似图片、访问统计、最近删除
 - 相册、带访问码的分享、图片广场、作者主页
-- 深色模式，适配手机
+- AI（3.2.0 起，需要在 V3 后台配置好 AI 服务）：批量推荐标签和文件名、生成描述、识别文字，以及可以对话的图库助手
+- 中文和英文界面，深色模式，适配手机
 
 订单、工单、账号设置和管理后台会跳转到 V3 站点。社交登录和通行密钥绑定 V3 站点的域名，也只能在那里使用。
 
 ## 部署到 Cloudflare Pages
 
-需要一个能从公网访问的 Lsky Pro+ V3 站点（按 3.1.0 的接口开发，不支持 V2）。
+需要一个能从公网访问的 Lsky Pro+ V3 站点（按 3.2.0 的接口开发，不支持 V2）。
 
 1. Fork 本仓库。
 2. 在 Cloudflare 控制台新建 Pages 项目并连接仓库，构建命令填 `npm run build`，输出目录填 `dist`。
@@ -49,6 +52,8 @@ npm run api:sync       # 从图床重新生成接口类型，用到的接口缺�
 ```
 
 新增页面时，要把路径同步加到 `public/_redirects`。
+
+界面文字写成 `t('中文')`，并在 `src/locales/en.ts` 里加上英文，漏写时构建会报错。语言依次取账号设置、上次的选择、浏览器语言和站点默认语言。
 
 GitHub Actions 每天比对一次 V3 接口。需要在仓库的 Settings → Secrets and variables → Actions → Variables 里添加 `LSKY_ORIGIN`，不填则跳过。
 

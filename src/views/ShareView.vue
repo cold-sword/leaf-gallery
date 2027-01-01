@@ -8,6 +8,7 @@ import PhotoViewer from '@/components/PhotoViewer.vue'
 import PublicPanel from '@/components/PublicPanel.vue'
 import { errorText } from '@/lib/toast'
 import Empty from '@/ui/Empty.vue'
+import { t } from '@/lib/i18n'
 
 const props = defineProps<{ slug: string }>()
 const { data, error, isPending, hasNextPage, isFetchingNextPage, fetchNextPage, refetch } = useInfiniteQuery({
@@ -49,7 +50,7 @@ async function unlock() {
 </script>
 
 <template>
-  <Page v-if="info" :title="info.title || `${info.author} 的分享`" :text="`${info.author} 分享了 ${info.photo_count} 张图片`">
+  <Page v-if="info" :title="info.title || t('{author} 的分享', { author: info.author })" :text="t('{author} 分享了 {n} 张图片', { author: info.author, n: info.photo_count })">
     <PhotoGrid :photos="photos" :has-more="hasNextPage" @open="index = $event" @more="more" />
     <PhotoViewer v-model="index" :photos="photos" :has-more="hasNextPage" :src="current?.display_url" :failed="detail.isError.value" @more="more">
       <template #panel><PublicPanel :detail="current" /></template>
@@ -57,13 +58,13 @@ async function unlock() {
   </Page>
   <main v-else class="flex min-h-dvh items-center justify-center px-4 pt-20">
     <form v-if="status === 401" class="leaf-card w-full max-w-sm p-7" @submit.prevent="unlock">
-      <h1 class="text-xl font-semibold">需要访问码</h1>
-      <p class="mt-1.5 text-sm text-mute dark:text-mute-dark">请输入分享者提供的访问码。</p>
-      <input v-model="code" class="leaf-input mt-5 font-mono" aria-label="访问码" autocomplete="off" autofocus>
+      <h1 class="text-xl font-semibold">{{ t('需要访问码') }}</h1>
+      <p class="mt-1.5 text-sm text-mute dark:text-mute-dark">{{ t('请输入分享者提供的访问码。') }}</p>
+      <input v-model="code" class="leaf-input mt-5 font-mono" :aria-label="t('访问码')" autocomplete="off" autofocus>
       <p v-if="codeError" class="mt-2 text-sm text-red-600 dark:text-red-400">{{ codeError }}</p>
-      <button class="leaf-btn leaf-btn-primary mt-4 w-full" :disabled="busy || !code.trim()">查看</button>
+      <button class="leaf-btn leaf-btn-primary mt-4 w-full" :disabled="busy || !code.trim()">{{ t('查看') }}</button>
     </form>
-    <Empty v-else-if="status === 404" title="分享不存在或已失效" text="链接可能已过期，或被分享者撤销。"><RouterLink to="/" class="leaf-btn leaf-btn-primary">回到首页</RouterLink></Empty>
-    <Empty v-else-if="!isPending" title="分享读取失败" :text="error?.message"><button type="button" class="leaf-btn leaf-btn-primary" @click="refetch()">重试</button></Empty>
+    <Empty v-else-if="status === 404" :title="t('分享不存在或已失效')" :text="t('链接可能已过期，或被分享者撤销。')"><RouterLink to="/" class="leaf-btn leaf-btn-primary">{{ t('回到首页') }}</RouterLink></Empty>
+    <Empty v-else-if="!isPending" :title="t('分享读取失败')" :text="error?.message"><button type="button" class="leaf-btn leaf-btn-primary" @click="refetch()">{{ t('重试') }}</button></Empty>
   </main>
 </template>

@@ -12,7 +12,7 @@ export const originOf = (env: Env) => (env.LSKY_ORIGIN ?? '').trim().replace(/\/
 /** 把请求转发到 V3 站点。会话 Cookie 不带 Domain，经这里返回后自然归属当前域名 */
 export async function proxy(request: Request, env: Env): Promise<Response> {
   if (!originOf(env)) {
-    return Response.json({ message: '还没有配置图床地址：请在 Cloudflare Pages 的环境变量里设置 LSKY_ORIGIN，然后重新部署。' }, { status: 503 })
+    return Response.json({ message: '还没有配置图床地址：请在 Cloudflare Pages 的环境变量里设置 LSKY_ORIGIN，然后重新部署。 The gallery address is missing: set LSKY_ORIGIN in the Cloudflare Pages environment variables and redeploy.' }, { status: 503 })
   }
   const url = new URL(request.url)
   const headers = new Headers(request.headers)
